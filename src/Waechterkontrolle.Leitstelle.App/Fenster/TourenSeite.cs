@@ -36,7 +36,7 @@ public sealed class TourenSeite : Seite
         DockPanel.SetDock(lk, Dock.Bottom);
         lk.Children.Add(Block(Ui.Knopf("📅 Touren freigeben …", (_, _) => TagestourenFreigeben(), primaer: true)));
         foreach (var (t, a) in new (string, Action)[] { ("＋ Neue Tour", NeueTour), ("Duplizieren", Duplizieren), ("Löschen", Loeschen),
-                     ("➕ Zusatzobjekt (befristet) …", ZusatzObjekt), ("Ein Klick: Tour aus Gruppe …", AusGruppe), ("Ein Klick: Tour mit allen Objekten", AlleObjekte), ("Admin-Änderungen der App anzeigen …", AdminZeigen) })
+                     ("➕ Zusatzobjekt (befristet) …", ZusatzObjekt), ("Admin-Änderungen der App anzeigen …", AdminZeigen) })
             lk.Children.Add(Block(Ui.Knopf(t, (_, _) => a())));
         links.Children.Add(lk);
         var kopfL = Ui.Beschriftung("Touren");
@@ -369,23 +369,6 @@ public sealed class TourenSeite : Seite
         H.Veroeffentlichen();
     }
 
-    private void TourErzeugen(string name, IEnumerable<string> ids)
-    {
-        var t = new JsonObject { ["id"] = Marken.NeueTourId(), ["name"] = name, ["revier"] = "", ["objekte"] = new JsonArray(ids.Select(x => (JsonNode)JsonValue.Create(x)!).ToArray()) };
-        S.Daten.Touren.Add(t);
-        H.Veroeffentlichen();
-        _liste.SelectedIndex = S.Daten.Touren.Count - 1;
-    }
-
-    private void AusGruppe()
-    {
-        var gruppen = S.Daten.Objekte.Select(o => J.Text(o, "gruppe")).Where(g => g.Length > 0).Distinct().Order(StringComparer.Ordinal).ToList();
-        if (gruppen.Count == 0) { Ui.Info(H.Fenster, "Gruppe", "Keine Objekte mit Gruppe vorhanden (Feld 'Gruppe' im Objekt eintragen)."); return; }
-        var r = EingabeDialog.Fragen(H.Fenster, "Tour aus Gruppe", [new("gruppe", "Gruppe", gruppen[0], EingabeArt.Auswahl, gruppen, Breite: 240)], okText: "Tour anlegen");
-        if (r is null) return;
-        TourErzeugen(r["gruppe"], S.Daten.Objekte.OrderBy(o => J.Text(o, "id"), StringComparer.Ordinal).Where(o => J.Text(o, "gruppe") == r["gruppe"]).Select(o => J.Text(o, "id")));
-    }
-
     /// <summary>Kurzfristiges Objekt direkt in die Tour: ID, Wachbuch, Kontrollen je Tour und „bis“ – danach fällt es automatisch heraus.</summary>
     private void ZusatzObjekt()
     {
@@ -412,8 +395,6 @@ public sealed class TourenSeite : Seite
         Neu();
         H.Status($"Zusatzobjekt {J.Text(o, "id")} in der Tour – „Speichern & veröffentlichen“ nicht vergessen");
     }
-
-    private void AlleObjekte() => TourErzeugen("Alle Objekte", S.Daten.Objekte.OrderBy(o => J.Text(o, "id"), StringComparer.Ordinal).Select(o => J.Text(o, "id")));
 
     private void TagestourenFreigeben()
     {

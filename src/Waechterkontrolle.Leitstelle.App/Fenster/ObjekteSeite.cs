@@ -42,7 +42,7 @@ public sealed class ObjekteSeite : Seite
         hinweis.Margin = new Thickness(0, 6, 0, 0);
         DockPanel.SetDock(hinweis, Dock.Bottom);
         wurzel.Children.Add(hinweis);
-        var (rahmen, tabelle) = Ui.Baum([("ID", 80), ("Name", 200), ("Adresse", 240), ("Soll N/T", 90), ("📅 Tagesplan", 260), ("Sonderobjekt bis", 125), ("E-Mail", 190), ("Gruppe", 90), ("Kontrollpunkte", 110), ("Feste Zeiten", 130), ("Wachkraft vor Ort von–bis", 125), ("Hinweis", 240)], "Hinweis");
+        var (rahmen, tabelle) = Ui.Baum([("ID", 80), ("Name", 200), ("Adresse", 240), ("Soll N/T", 90), ("📅 Tagesplan", 260), ("Sonderobjekt bis", 125), ("E-Mail", 190), ("Kontrollpunkte", 110), ("Feste Zeiten", 130), ("Wachkraft vor Ort von–bis", 125), ("Hinweis", 240)], "Hinweis");
         _tabelle = tabelle;
         _tabelle.MouseDoubleClick += (_, _) => Bearbeiten();
         wurzel.Children.Add(rahmen);
@@ -95,7 +95,7 @@ public sealed class ObjekteSeite : Seite
             var fehlt = Tagesplan.OhneTour(o, touren);
             var plan = (fehlt.Count > 0 ? "⚠ " + string.Join("/", fehlt.Select(a => a == "zu" ? "🔒" : "🔓")) + " in keiner Tour · " : "") + Tagesplan.Kurz(o);
             zeilen.Add(new Ui.Zeile([J.Text(o, "id"), J.Text(o, "name"), J.Text(o, "adresse"),
-                $"{Tagesplan.ObjSoll(o, "Nacht")}/{Tagesplan.ObjSoll(o, "Tag")}" + (Tagesplan.SollAutomatisch(o) ? " 📅" : ""), plan, bis, J.Text(o, "email"), J.Text(o, "gruppe"),
+                $"{Tagesplan.ObjSoll(o, "Nacht")}/{Tagesplan.ObjSoll(o, "Tag")}" + (Tagesplan.SollAutomatisch(o) ? " 📅" : ""), plan, bis, J.Text(o, "email"),
                 J.ObjektListe(o["kontrollpunkte"]).Count.ToString(), string.Join(", ", J.ObjektListe(o["termine"]).Select(t => J.Text(t, "zeit"))),
                 string.Join(", ", J.ObjektListe(o["zeitfenster"]).Select(f => J.Text(f, "von") + "–" + J.Text(f, "bis"))), J.Text(o, "hinweis").Replace("\n", " ")], null, J.Text(o, "id")));
         }
@@ -162,7 +162,6 @@ public sealed class ObjekteSeite : Seite
             new("name", "Name", J.Text(o, "name"), Breite: 420),
             new("adresse", "Adresse", J.Text(o, "adresse"), Breite: 420),
             new("email", "E-Mail Kunde", J.Text(o, "email"), Breite: 420),
-            new("gruppe", "Gruppe", J.Text(o, "gruppe"), Breite: 200, Hinweis: "für Ein-Klick-Touren"),
             new("wachbuch", "Gemeinsames Wachbuch", J.Text(o, "wachbuch"), Breite: 140, Hinweis: "Objekt-Nr., z. B. 101 bei 101v/101a – leer = eigenes Wachbuch"),
             new("soll_nacht", "Soll je Nacht (Mo–So)", soll ? "" : Ziffer(o, "soll_nacht", "3"), Breite: 80, Hinweis: "leer = kein Soll (mit Tagesplan: automatisch)"),
             new("soll_tag", "Soll je Tag (Sa/So)", soll ? "" : Ziffer(o, "soll_tag", "2"), Breite: 80, Hinweis: "leer = kein Soll (mit Tagesplan: automatisch)"),
@@ -179,7 +178,7 @@ public sealed class ObjekteSeite : Seite
         };
         var karte = new Dictionary<string, string>
         {
-            ["id"] = "Stammdaten", ["name"] = "Stammdaten", ["adresse"] = "Stammdaten", ["email"] = "Stammdaten", ["gruppe"] = "Stammdaten", ["wachbuch"] = "Stammdaten",
+            ["id"] = "Stammdaten", ["name"] = "Stammdaten", ["adresse"] = "Stammdaten", ["email"] = "Stammdaten", ["wachbuch"] = "Stammdaten",
             ["soll_nacht"] = "Kontrolle", ["max_minuten"] = "Kontrolle", ["soll_tag"] = "Kontrolle", ["kps"] = "Kontrolle", ["termine"] = "Kontrolle", ["plan"] = "Kontrolle", ["fenster"] = "Kontrolle",
             ["hinweis"] = "Hinweise", ["info"] = "Hinweise", ["hausverbote"] = "Hinweise", ["gueltig_von"] = "Hinweise", ["gueltig_bis"] = "Hinweise",
         };
@@ -242,7 +241,7 @@ public sealed class ObjekteSeite : Seite
         if (S.Daten.Objekte.Any(o => J.Text(o, "id") == id)) { Ui.Fehler(H.Fenster, "Objekt", "Diese ID gibt es schon."); return; }
         var o = new JsonObject
         {
-            ["id"] = id, ["name"] = r["name"], ["adresse"] = r["adresse"], ["email"] = r["email"], ["gruppe"] = r["gruppe"], ["hinweis"] = r["hinweis"].Trim(), ["info"] = r["info"].Trim(),
+            ["id"] = id, ["name"] = r["name"], ["adresse"] = r["adresse"], ["email"] = r["email"], ["gruppe"] = "", ["hinweis"] = r["hinweis"].Trim(), ["info"] = r["info"].Trim(),
             ["kontrollpunkte"] = J.AlsArray(Auswertung.ParseKpLines(id, r["kps"])), ["link"] = "",
         };
         Uebertragen(o, x);
@@ -267,7 +266,7 @@ public sealed class ObjekteSeite : Seite
             BesonderheitenUmhaengen(alteId, neueId);
         }
         Uebertragen(o, x);
-        foreach (var k in new[] { "name", "adresse", "email", "gruppe" }) o[k] = r[k];
+        foreach (var k in new[] { "name", "adresse", "email" }) o[k] = r[k];
         o["hinweis"] = r["hinweis"].Trim();
         o["info"] = r["info"].Trim();
         o["kontrollpunkte"] = J.AlsArray(Auswertung.ParseKpLines(id, r["kps"]));
