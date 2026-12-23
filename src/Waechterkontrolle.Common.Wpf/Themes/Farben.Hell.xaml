@@ -1,0 +1,41 @@
+<!--
+  Design „ruhig“ – Farben HELL.
+  Nur die Werte ändern, die Schlüssel bleiben gleich (Farben.Dunkel.xaml hat dieselben Schlüssel).
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="Wk.Farbe.Akzent">#FF17505A</Color>
+
+    <SolidColorBrush x:Key="Wk.Hintergrund" Color="#FFF4F6F9"/>
+    <SolidColorBrush x:Key="Wk.Flaeche" Color="#FFFFFFFF"/>
+    <!-- erhöht: aktive Zeile, Zweitknopf, Hover -->
+    <SolidColorBrush x:Key="Wk.FlaecheHover" Color="#FFECEFF4"/>
+    <!-- Feldrand (Eingaben, gut sichtbar) -->
+    <SolidColorBrush x:Key="Wk.Rand" Color="#FFCBD2DC"/>
+    <!-- Haarlinie statt Schatten (Karten, Trenner): Text mit 8 % Deckkraft -->
+    <SolidColorBrush x:Key="Wk.Haarlinie" Color="#14111827"/>
+    <SolidColorBrush x:Key="Wk.Text" Color="#FF111827"/>
+    <SolidColorBrush x:Key="Wk.Text2" Color="#FF4B5565"/>
+    <SolidColorBrush x:Key="Wk.TextGedimmt" Color="#FF6B7487"/>
+
+    <SolidColorBrush x:Key="Wk.Akzent" Color="{StaticResource Wk.Farbe.Akzent}"/>
+    <SolidColorBrush x:Key="Wk.AkzentText" Color="#FFFFFFFF"/>
+    <!-- roter Streifen über der Kopfzeile / aktive Markierung (Markenfarbe) -->
+    <SolidColorBrush x:Key="Wk.Marke" Color="#FFF2A93B"/>
+
+    <SolidColorBrush x:Key="Wk.Kopfzeile" Color="#FF17505A"/>
+    <SolidColorBrush x:Key="Wk.KopfzeileText" Color="#FFFFFFFF"/>
+
+    <SolidColorBrush x:Key="Wk.Seitenleiste" Color="#FF17505A"/>
+    <SolidColorBrush x:Key="Wk.SeitenleisteHover" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="Wk.SeitenleisteAktiv" Color="#24FFFFFF"/>
+    <SolidColorBrush x:Key="Wk.SeitenleisteText" Color="#FFFFFFFF"/>
+
+    <SolidColorBrush x:Key="Wk.Alarm" Color="#FFC00000"/>
+    <!-- etwas dunkler als #D9822B/#B86A1B: als Schrift auf Weiß und markierter Zeile ≥ 4,5:1 -->
+    <SolidColorBrush x:Key="Wk.Warnung" Color="#FF9A5A12"/>
+    <SolidColorBrush x:Key="Wk.Ok" Color="#FF2E7D32"/>
+    <!-- Eckfeld zwischen zwei Laufleisten (Windows-Systemfarbe) -->
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Wk.Info" Color="#FF2E75B6"/>
+</ResourceDictionary>

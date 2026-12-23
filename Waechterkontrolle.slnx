@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Waechterkontrolle.Common.Wpf/Waechterkontrolle.Common.Wpf.csproj" />
+    <Project Path="src/Waechterkontrolle.Common/Waechterkontrolle.Common.csproj" />
+    <Project Path="src/Waechterkontrolle.Leitstelle.App/Waechterkontrolle.Leitstelle.App.csproj" />
+    <Project Path="src/Waechterkontrolle.Leitstelle.Core/Waechterkontrolle.Leitstelle.Core.csproj" />
+    <Project Path="src/Waechterkontrolle.Leitstelle.Tests/Waechterkontrolle.Leitstelle.Tests.csproj" />
+  </Folder>
+</Solution>

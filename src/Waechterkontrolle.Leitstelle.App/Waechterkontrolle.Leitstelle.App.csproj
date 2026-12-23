@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Oberfläche (WPF) -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Waechterkontrolle-Leitstelle</AssemblyName>
+    <RootNamespace>Waechterkontrolle.Leitstelle.App</RootNamespace>
+    <ApplicationIcon>Ressourcen\leitstelle.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Ressourcen\leitstelle.ico" />
+    <Resource Include="Ressourcen\logo_96.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Waechterkontrolle.Common\Waechterkontrolle.Common.csproj" />
+    <ProjectReference Include="..\Waechterkontrolle.Common.Wpf\Waechterkontrolle.Common.Wpf.csproj" />
+    <ProjectReference Include="..\Waechterkontrolle.Leitstelle.Core\Waechterkontrolle.Leitstelle.Core.csproj" />
+  </ItemGroup>
+</Project>

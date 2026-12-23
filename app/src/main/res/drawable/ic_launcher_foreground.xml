@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scan-Rahmen mit Haken: Kontrollpunkt erfasst -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M33,44 L33,33 L44,33 M64,33 L75,33 L75,44 M75,64 L75,75 L64,75 M44,75 L33,75 L33,64" />
+    <path android:strokeColor="#F2A93B" android:strokeWidth="7" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M42.5,55 L51,63.5 L66,46" />
+</vector>

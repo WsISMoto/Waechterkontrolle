@@ -1,0 +1,1456 @@
+{
+ "mails": {
+  "auswertung": {
+   "events": [
+    {
+     "id": "e1",
+     "typ": "start",
+     "zeit": "2026-11-25T22:00:00+01:00",
+     "einsatz": "E1",
+     "revier": "1",
+     "tour": "N1",
+     "fahrer": "Ann",
+     "beifahrer": "Bob",
+     "fahrzeug": "K-1",
+     "funk": "F1",
+     "bfunk": "F2",
+     "bodycam": "B1",
+     "geplant": [
+      "100",
+      "200",
+      "200",
+      "300"
+     ]
+    },
+    {
+     "id": "e2",
+     "typ": "kontrolle",
+     "zeit": "2026-11-25T22:10:00+01:00",
+     "einsatz": "E1",
+     "revier": "1",
+     "objekt": "100",
+     "besuch": 1,
+     "text": ""
+    },
+    {
+     "id": "e3",
+     "typ": "kontrollpunkt",
+     "zeit": "2026-11-25T22:11:00+01:00",
+     "einsatz": "E1",
+     "revier": "1",
+     "objekt": "100",
+     "besuch": 1,
+     "kp": "100-01",
+     "kpStandort": "Hof"
+    },
+    {
+     "id": "e4",
+     "typ": "vorkommnis",
+     "zeit": "2026-11-25T22:12:00+01:00",
+     "einsatz": "E1",
+     "revier": "1",
+     "objekt": "100",
+     "besuch": 1,
+     "kategorie": "Einbruch",
+     "text": "Tür offen",
+     "wichtig": true,
+     "fotos": [
+      "a.jpg",
+      "b.jpg"
+     ]
+    },
+    {
+     "id": "e5",
+     "typ": "vorkommnis",
+     "zeit": "2026-11-25T22:13:00+01:00",
+     "einsatz": "E1",
+     "revier": "1",
+     "objekt": "100",
+     "besuch": 1,
+     "kategorie": "Vandalismus",
+     "text": "",
+     "fotos": [
+      "c.jpg"
+     ]
+    },
+    {
+     "id": "e6",
+     "typ": "kontrolle",
+     "zeit": "2026-11-25T23:00:00+01:00",
+     "einsatz": "E1",
+     "revier": "1",
+     "objekt": "200",
+     "besuch": 1,
+     "text": "alles ruhig"
+    },
+    {
+     "id": "e7",
+     "typ": "nicht_durchgefuehrt",
+     "zeit": "2026-11-25T23:30:00+01:00",
+     "einsatz": "E1",
+     "revier": "1",
+     "objekt": "300",
+     "text": "Zufahrt gesperrt"
+    },
+    {
+     "id": "e8",
+     "typ": "alarmfahrt",
+     "zeit": "2026-11-26T00:10:00+01:00",
+     "einsatz": "E1",
+     "revier": "1",
+     "objekt": "999",
+     "objektName": "Fremd",
+     "ankunft": "00:20",
+     "vorkommnis": "Alarm",
+     "massnahme": "Rundgang"
+    },
+    {
+     "id": "e9",
+     "typ": "termin_verpasst",
+     "zeit": "2026-11-26T00:30:00+01:00",
+     "einsatz": "E1",
+     "revier": "1",
+     "objekt": "200",
+     "text": "Termin 01:00"
+    },
+    {
+     "id": "e10",
+     "typ": "ende",
+     "zeit": "2026-11-26T01:00:00+01:00",
+     "einsatz": "E1",
+     "revier": "1"
+    },
+    {
+     "id": "e11",
+     "typ": "start",
+     "zeit": "2026-11-26T20:00:00+01:00",
+     "einsatz": "E2",
+     "revier": "1",
+     "tour": "N2",
+     "fahrer": "Cy",
+     "geplant": [
+      "100"
+     ]
+    },
+    {
+     "id": "e12",
+     "typ": "kontrolle",
+     "zeit": "2026-11-26T20:30:00+01:00",
+     "einsatz": "E2",
+     "revier": "1",
+     "objekt": "100",
+     "besuch": 1,
+     "text": ""
+    }
+   ],
+   "objekte": [
+    {
+     "id": "100",
+     "name": "Alpha",
+     "kontrollpunkte": [
+      {
+       "id": "100-01",
+       "name": "Tor",
+       "standort": "Hof",
+       "pflicht": "alle"
+      },
+      {
+       "id": "100-02",
+       "name": "",
+       "standort": "Keller",
+       "pflicht": "1,3"
+      }
+     ]
+    },
+    {
+     "id": "200",
+     "name": "Beta",
+     "wachbuch": "100",
+     "kontrollpunkte": []
+    },
+    {
+     "id": "300",
+     "name": "Gamma"
+    }
+   ],
+   "status": {
+    "e4": {
+     "gesichtet": true,
+     "korrektur": {
+      "objekt": "200",
+      "text": "Tür offen (korr.)"
+     }
+    }
+   },
+   "einsaetze": [
+    [
+     "E2",
+     "1",
+     "N2",
+     "Cy",
+     "",
+     "",
+     "",
+     "",
+     "2026-11-26T20:00:00+01:00",
+     null,
+     1
+    ],
+    [
+     "E1",
+     "1",
+     "N1",
+     "Ann",
+     "Bob",
+     "K-1",
+     "F1 | F2",
+     "B1",
+     "2026-11-25T22:00:00+01:00",
+     "2026-11-26T01:00:00+01:00",
+     4
+    ]
+   ],
+   "crew": {
+    "E1": "Ann, Bob",
+    "E2": "Cy"
+   },
+   "woche": {
+    "verpasst": [
+     [
+      "25.11.2026",
+      "N1",
+      "Ann, Bob",
+      "200",
+      "Beta",
+      1
+     ]
+    ],
+    "nicht_durchgefuehrt": [
+     [
+      "25.11.2026",
+      "N1",
+      "Ann, Bob",
+      "300",
+      "Gamma",
+      "Zufahrt gesperrt"
+     ]
+    ],
+    "kp_fehlt": [
+     [
+      "25.11.2026",
+      "N1",
+      "Ann, Bob",
+      "100",
+      "Alpha",
+      "100-02",
+      "Keller",
+      1
+     ],
+     [
+      "26.11.2026",
+      "N2",
+      "Cy",
+      "100",
+      "Alpha",
+      "100-01",
+      "Tor",
+      1
+     ],
+     [
+      "26.11.2026",
+      "N2",
+      "Cy",
+      "100",
+      "Alpha",
+      "100-02",
+      "Keller",
+      1
+     ]
+    ],
+    "alarmfahrten": [
+     [
+      "25.11.2026",
+      "Ann, Bob",
+      "999",
+      "Fremd",
+      "Am Objekt angekommen: 00:20 Uhr | Vorkommnis: Alarm | Maßnahme: Rundgang"
+     ]
+    ],
+    "termine": [
+     [
+      "25.11.2026",
+      "N1",
+      "Ann, Bob",
+      "200",
+      "Termin 01:00"
+     ]
+    ],
+    "mitarbeiter": {
+     "Ann": {
+      "einsaetze": 1,
+      "geplant": 4,
+      "erledigt": 2,
+      "nicht": 1,
+      "verpasst": 1,
+      "scans": 1,
+      "kp_fehlt": 1,
+      "alarm": 1
+     },
+     "Cy": {
+      "einsaetze": 1,
+      "geplant": 1,
+      "erledigt": 1,
+      "nicht": 0,
+      "verpasst": 0,
+      "scans": 0,
+      "kp_fehlt": 2,
+      "alarm": 0
+     }
+    }
+   },
+   "kpo": [
+    [
+     "100",
+     "Alpha",
+     "100-01",
+     "Tor",
+     "Hof",
+     "e3",
+     1
+    ],
+    [
+     "100",
+     "Alpha",
+     "100-02",
+     "",
+     "Keller",
+     null,
+     0
+    ]
+   ],
+   "texte": [
+    "",
+    "Kontrolle ohne Besonderheiten",
+    "Kontrollpunkt 100-01 – Hof",
+    "Einbruch: Tür offen",
+    "Vandalismus",
+    "alles ruhig",
+    "Nicht durchgeführt: Zufahrt gesperrt",
+    "Am Objekt angekommen: 00:20 Uhr\nVorkommnis: Alarm\nMaßnahme: Rundgang",
+    "Termin 01:00",
+    "",
+    "",
+    "Kontrolle ohne Besonderheiten"
+   ],
+   "gruppen": [
+    [
+     [
+      "e1"
+     ],
+     "",
+     "Kontrolle gestartet"
+    ],
+    [
+     [
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "22:10 Kontrolle ohne Besonderheiten\n22:11 Kontrollpunkt 100-01 – Hof\n22:12 Einbruch: Tür offen\n22:13 Vandalismus",
+     "Kontrolle (4 Einträge)"
+    ],
+    [
+     [
+      "e6"
+     ],
+     "alles ruhig",
+     "Kontrolle ohne Besonderheiten"
+    ],
+    [
+     [
+      "e7"
+     ],
+     "Nicht durchgeführt: Zufahrt gesperrt",
+     "Kontrolle nicht durchgeführt"
+    ],
+    [
+     [
+      "e8"
+     ],
+     "Am Objekt angekommen: 00:20 Uhr\nVorkommnis: Alarm\nMaßnahme: Rundgang",
+     "Alarmfahrt"
+    ],
+    [
+     [
+      "e9"
+     ],
+     "Termin 01:00",
+     "Termin verpasst"
+    ],
+    [
+     [
+      "e10"
+     ],
+     "",
+     "Kontrolle beendet"
+    ],
+    [
+     [
+      "e11"
+     ],
+     "",
+     "Kontrolle gestartet"
+    ],
+    [
+     [
+      "e12"
+     ],
+     "Kontrolle ohne Besonderheiten",
+     "Kontrolle ohne Besonderheiten"
+    ]
+   ],
+   "fotos": [
+    [
+     1,
+     "e4",
+     "a.jpg"
+    ],
+    [
+     2,
+     "e4",
+     "b.jpg"
+    ],
+    [
+     3,
+     "e5",
+     "c.jpg"
+    ]
+   ],
+   "hinweise": [
+    "",
+    "Foto 3",
+    "Fotos 2–4",
+    "Fotos 1, 3"
+   ],
+   "bezug": [
+    "22:00 Kontrolle gestartet",
+    "22:10 Kontrolle ohne Besonderheiten",
+    "22:11 Kontrollpunkt geprüft",
+    "22:12 Einbruch",
+    "22:13 Vandalismus",
+    "23:00 Kontrolle ohne Besonderheiten"
+   ],
+   "unges": [
+    "e4"
+   ],
+   "unges2": [],
+   "kunden": [
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e12"
+   ],
+   "korr": [
+    [
+     "e1",
+     "",
+     "",
+     false
+    ],
+    [
+     "e2",
+     "100",
+     "",
+     false
+    ],
+    [
+     "e3",
+     "100",
+     "",
+     false
+    ],
+    [
+     "e4",
+     "200",
+     "Tür offen (korr.)",
+     true
+    ],
+    [
+     "e5",
+     "100",
+     "",
+     false
+    ],
+    [
+     "e6",
+     "200",
+     "alles ruhig",
+     false
+    ]
+   ],
+   "unbek": [
+    {
+     "id": "999",
+     "name": "Fremd",
+     "adresse": "",
+     "email": "",
+     "gruppe": "",
+     "kontrollpunkte": [],
+     "link": "",
+     "neu": true
+    }
+   ],
+   "teile": [
+    "100",
+    "200"
+   ],
+   "kpl": [
+    {
+     "id": "100-01",
+     "name": "Tor",
+     "standort": "Tor"
+    },
+    {
+     "id": "K-2",
+     "name": "Name",
+     "standort": "Ort",
+     "pflicht": "1,3"
+    },
+    {
+     "id": "100-03",
+     "name": "K/3|x",
+     "standort": "K/3|x"
+    }
+   ],
+   "kpl_text": "100-01; Tor; Tor\nK-2; Name; Ort; 1,3",
+   "pflicht": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "archiv": {
+   "monate": {
+    "2026-11": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "e5",
+     "e6",
+     "e7",
+     "e8",
+     "e9",
+     "e10",
+     "e11",
+     "e12"
+    ]
+   },
+   "stichtage": [
+    [
+     2026,
+     12
+    ],
+    [
+     2026,
+     10
+    ],
+    [
+     2025,
+     12
+    ],
+    [
+     2027,
+     2
+    ]
+   ],
+   "res": {
+    "ids": [
+     "e1",
+     "e2",
+     "e3",
+     "e5",
+     "e6",
+     "e7",
+     "e8",
+     "e9",
+     "e10",
+     "e11",
+     "e12"
+    ],
+    "fotos": 1,
+    "bytes": 9,
+    "fehler": 0
+   },
+   "events_json": "[\n {\n  \"id\": \"e1\",\n  \"typ\": \"start\",\n  \"zeit\": \"2026-11-25T22:00:00+01:00\",\n  \"einsatz\": \"E1\",\n  \"revier\": \"1\",\n  \"tour\": \"N1\",\n  \"fahrer\": \"Ann\",\n  \"beifahrer\": \"Bob\",\n  \"fahrzeug\": \"K-1\",\n  \"funk\": \"F1\",\n  \"bfunk\": \"F2\",\n  \"bodycam\": \"B1\",\n  \"geplant\": [\n   \"100\",\n   \"200\",\n   \"200\",\n   \"300\"\n  ],\n  \"fotoRevier\": \"1\",\n  \"mitarbeiter\": \"Ann, Bob\",\n  \"gesichtet\": false,\n  \"gemailt\": \"\"\n },\n {\n  \"id\": \"e2\",\n  \"typ\": \"kontrolle\",\n  \"zeit\": \"2026-11-25T22:10:00+01:00\",\n  \"einsatz\": \"E1\",\n  \"revier\": \"1\",\n  \"objekt\": \"100\",\n  \"besuch\": 1,\n  \"text\": \"\",\n  \"fotoRevier\": \"1\",\n  \"mitarbeiter\": \"Ann, Bob\",\n  \"gesichtet\": false,\n  \"gemailt\": \"\"\n },\n {\n  \"id\": \"e3\",\n  \"typ\": \"kontrollpunkt\",\n  \"zeit\": \"2026-11-25T22:11:00+01:00\",\n  \"einsatz\": \"E1\",\n  \"revier\": \"1\",\n  \"objekt\": \"100\",\n  \"besuch\": 1,\n  \"kp\": \"100-01\",\n  \"kpStandort\": \"Hof\",\n  \"fotoRevier\": \"1\",\n  \"mitarbeiter\": \"Ann, Bob\",\n  \"gesichtet\": false,\n  \"gemailt\": \"\"\n },\n {\n  \"id\": \"e5\",\n  \"typ\": \"vorkommnis\",\n  \"zeit\": \"2026-11-25T22:13:00+01:00\",\n  \"einsatz\": \"E1\",\n  \"revier\": \"1\",\n  \"objekt\": \"100\",\n  \"besuch\": 1,\n  \"kategorie\": \"Vandalismus\",\n  \"text\": \"\",\n  \"fotos\": [\n   \"c.jpg\"\n  ],\n  \"fotoRevier\": \"1\",\n  \"mitarbeiter\": \"Ann, Bob\",\n  \"gesichtet\": false,\n  \"gemailt\": \"\"\n },\n {\n  \"id\": \"e6\",\n  \"typ\": \"kontrolle\",\n  \"zeit\": \"2026-11-25T23:00:00+01:00\",\n  \"einsatz\": \"E1\",\n  \"revier\": \"1\",\n  \"objekt\": \"200\",\n  \"besuch\": 1,\n  \"text\": \"alles ruhig\",\n  \"fotoRevier\": \"1\",\n  \"mitarbeiter\": \"Ann, Bob\",\n  \"gesichtet\": false,\n  \"gemailt\": \"\"\n },\n {\n  \"id\": \"e7\",\n  \"typ\": \"nicht_durchgefuehrt\",\n  \"zeit\": \"2026-11-25T23:30:00+01:00\",\n  \"einsatz\": \"E1\",\n  \"revier\": \"1\",\n  \"objekt\": \"300\",\n  \"text\": \"Zufahrt gesperrt\",\n  \"fotoRevier\": \"1\",\n  \"mitarbeiter\": \"Ann, Bob\",\n  \"gesichtet\": false,\n  \"gemailt\": \"\"\n },\n {\n  \"id\": \"e8\",\n  \"typ\": \"alarmfahrt\",\n  \"zeit\": \"2026-11-26T00:10:00+01:00\",\n  \"einsatz\": \"E1\",\n  \"revier\": \"1\",\n  \"objekt\": \"999\",\n  \"objektName\": \"Fremd\",\n  \"ankunft\": \"00:20\",\n  \"vorkommnis\": \"Alarm\",\n  \"massnahme\": \"Rundgang\",\n  \"fotoRevier\": \"1\",\n  \"mitarbeiter\": \"Ann, Bob\",\n  \"gesichtet\": false,\n  \"gemailt\": \"\"\n },\n {\n  \"id\": \"e9\",\n  \"typ\": \"termin_verpasst\",\n  \"zeit\": \"2026-11-26T00:30:00+01:00\",\n  \"einsatz\": \"E1\",\n  \"revier\": \"1\",\n  \"objekt\": \"200\",\n  \"text\": \"Termin 01:00\",\n  \"fotoRevier\": \"1\",\n  \"mitarbeiter\": \"Ann, Bob\",\n  \"gesichtet\": false,\n  \"gemailt\": \"\"\n },\n {\n  \"id\": \"e10\",\n  \"typ\": \"ende\",\n  \"zeit\": \"2026-11-26T01:00:00+01:00\",\n  \"einsatz\": \"E1\",\n  \"revier\": \"1\",\n  \"fotoRevier\": \"1\",\n  \"mitarbeiter\": \"Ann, Bob\",\n  \"gesichtet\": false,\n  \"gemailt\": \"\"\n },\n {\n  \"id\": \"e11\",\n  \"typ\": \"start\",\n  \"zeit\": \"2026-11-26T20:00:00+01:00\",\n  \"einsatz\": \"E2\",\n  \"revier\": \"1\",\n  \"tour\": \"N2\",\n  \"fahrer\": \"Cy\",\n  \"geplant\": [\n   \"100\"\n  ],\n  \"fotoRevier\": \"1\",\n  \"mitarbeiter\": \"Cy\",\n  \"gesichtet\": false,\n  \"gemailt\": \"\"\n },\n {\n  \"id\": \"e12\",\n  \"typ\": \"kontrolle\",\n  \"zeit\": \"2026-11-26T20:30:00+01:00\",\n  \"einsatz\": \"E2\",\n  \"revier\": \"1\",\n  \"objekt\": \"100\",\n  \"besuch\": 1,\n  \"text\": \"\",\n  \"fotoRevier\": \"1\",\n  \"mitarbeiter\": \"Cy\",\n  \"gesichtet\": false,\n  \"gemailt\": \"\"\n }\n]",
+   "suche": {
+    "alle": [
+     "e12",
+     "e11",
+     "e10",
+     "e9",
+     "e8",
+     "e7",
+     "e6",
+     "e5",
+     "e3",
+     "e2",
+     "e1"
+    ],
+    "text": [
+     "e5"
+    ],
+    "obj": [
+     "e9",
+     "e6"
+    ],
+    "wichtig": [],
+    "datum": [
+     "e12",
+     "e11",
+     "e10",
+     "e9",
+     "e8"
+    ]
+   },
+   "body": "100 ö ä einbruch strasse vorkommnis",
+   "uebrig": [
+    "e4.json"
+   ],
+   "fotos_uebrig": [
+    "a.jpg"
+   ]
+  },
+  "plantext": {
+   "plan": {
+    "3x K Mo-So": [
+     {
+      "art": "K",
+      "anzahl": 3,
+      "tage": [
+       "Mo",
+       "Di",
+       "Mi",
+       "Do",
+       "Fr",
+       "Sa",
+       "So"
+      ]
+     }
+    ],
+    "2x K Sa,So Winterzeit": [
+     {
+      "art": "K",
+      "anzahl": 2,
+      "saison": "winter",
+      "tage": [
+       "Sa",
+       "So"
+      ]
+     }
+    ],
+    "zu Mo-Fr - scharf schalten": [
+     {
+      "art": "zu",
+      "anzahl": 1,
+      "tage": [
+       "Mo",
+       "Di",
+       "Mi",
+       "Do",
+       "Fr"
+      ],
+      "text": "scharf schalten"
+     }
+    ],
+    "auf 05:30 Mo-Fr": [
+     {
+      "art": "auf",
+      "anzahl": 1,
+      "zeit": "05:30",
+      "tage": [
+       "Mo",
+       "Di",
+       "Mi",
+       "Do",
+       "Fr"
+      ]
+     }
+    ],
+    "zu Mo-So Mär-Okt": [
+     {
+      "art": "zu",
+      "anzahl": 1,
+      "tage": [
+       "Mo",
+       "Di",
+       "Mi",
+       "Do",
+       "Fr",
+       "Sa",
+       "So"
+      ],
+      "monate": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ]
+     }
+    ],
+    "2-3x K pro Woche": [
+     {
+      "art": "K",
+      "anzahl": 2,
+      "max": 3,
+      "je": "Woche",
+      "tage": []
+     }
+    ],
+    "zu 29.11.2026 20:00": [
+     {
+      "art": "zu",
+      "anzahl": 1,
+      "zeit": "20:00",
+      "datum": "2026-11-29"
+     }
+    ],
+    "K 2x Sa + So": [
+     {
+      "art": "K",
+      "anzahl": 2,
+      "tage": [
+       "Sa",
+       "So"
+      ]
+     }
+    ],
+    "Sonderauftrag zu 05.01. 21:00 - Tor beachten": [
+     {
+      "art": "zu",
+      "anzahl": 1,
+      "zeit": "21:00",
+      "datum": "2027-01-05",
+      "text": "Tor beachten"
+     }
+    ],
+    "3 x K Mo - Fr 19:00 - 21:00": [
+     {
+      "art": "K",
+      "anzahl": 3,
+      "zeit": "19:00",
+      "bis": "21:00",
+      "tage": [
+       "Mo",
+       "Di",
+       "Mi",
+       "Do",
+       "Fr"
+      ]
+     }
+    ],
+    "W Mo-Fr März bis Oktober": [
+     {
+      "art": "W",
+      "anzahl": 1,
+      "tage": [
+       "Mo",
+       "Di",
+       "Mi",
+       "Do",
+       "Fr"
+      ],
+      "monate": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ]
+     }
+    ],
+    "k 1x Mo, Mi, Fr +Feiertag nur im Sommer": [
+     {
+      "art": "K",
+      "anzahl": 1,
+      "feiertag": true,
+      "tage": [
+       "Mo",
+       "Mi",
+       "Fr"
+      ],
+      "text": "nur im Sommer"
+     }
+    ],
+    "zu 2027-01-15": [
+     {
+      "art": "zu",
+      "anzahl": 1,
+      "datum": "2027-01-15"
+     }
+    ],
+    "verschließen Fr-Mo": [
+     {
+      "art": "zu",
+      "anzahl": 1,
+      "tage": [
+       "Mo",
+       "Fr",
+       "Sa",
+       "So"
+      ]
+     }
+    ],
+    "2x K täglich bitte Hund beachten": [
+     {
+      "art": "K",
+      "anzahl": 2,
+      "tage": [],
+      "text": "täglich bitte Hund beachten"
+     }
+    ],
+    "auf 25:00": "FEHLER: Ungültige Uhrzeit: '25:00' (Format HH:MM)",
+    "zu 31.02.2026": "FEHLER: Ungültiges Datum: '31.02.2026'",
+    "Mo-Fr": "FEHLER: Bitte angeben, was zu tun ist (K, zu, auf oder W): 'Mo-Fr'",
+    "zu 01.01.2027 02.01.2027": "FEHLER: Bitte nur ein Datum je Zeile: 'zu 01.01.2027 02.01.2027'",
+    "zu Mo 01.01.2027": "FEHLER: Entweder Wochentage oder ein Datum: 'zu Mo 01.01.2027'",
+    "K Dez-Feb": [
+     {
+      "art": "K",
+      "anzahl": 1,
+      "tage": [],
+      "monate": [
+       1,
+       2,
+       12
+      ]
+     }
+    ],
+    "W 18:00-22:00 Sa,So mit Hund": [
+     {
+      "art": "W",
+      "anzahl": 1,
+      "zeit": "18:00",
+      "bis": "22:00",
+      "tage": [
+       "Sa",
+       "So"
+      ],
+      "text": "mit Hund"
+     }
+    ]
+   },
+   "zeilen": "3x K Mo-So\n2x K Sa,So Winterzeit\nzu Mo-Fr - scharf schalten\nauf 05:30 Mo-Fr\nzu Mo-So Mär-Okt\n2-3x K pro Woche\nzu 20:00 29.11.2026\n2x K Sa,So\nzu 21:00 05.01.2027 - Tor beachten\n3x K 19:00-21:00 Mo-Fr\nW Mo-Fr Mär-Okt\n1x K Mo,Mi,Fr +Feiertag - nur im Sommer\nzu 15.01.2027\nzu Mo,Fr-So\n2x K - täglich bitte Hund beachten\n1x K Dez-Feb\nW 18:00-22:00 Sa,So - mit Hund",
+   "tage": {
+    "2026-12-09": [
+     "🔒 Kontrolle (Verschluss) (scharf schalten) · 🔓 Aufschluss 05:30 · 👁 10× Kontrolle · 👁 2-3× Kontrolle pro Woche",
+     "Kontrolle (Verschluss) (scharf schalten) · Aufschluss 05:30 · 10× Kontrolle · 2-3× Kontrolle pro Woche",
+     [
+      "K",
+      "zu",
+      "auf",
+      "K",
+      "K",
+      "K",
+      "K",
+      "K"
+     ]
+    ],
+    "2026-12-10": [
+     "🔒 Kontrolle (Verschluss) (scharf schalten) · 🔓 Aufschluss 05:30 · 👁 9× Kontrolle · 👁 2-3× Kontrolle pro Woche",
+     "Kontrolle (Verschluss) (scharf schalten) · Aufschluss 05:30 · 9× Kontrolle · 2-3× Kontrolle pro Woche",
+     [
+      "K",
+      "zu",
+      "auf",
+      "K",
+      "K",
+      "K",
+      "K"
+     ]
+    ],
+    "2026-12-12": [
+     "🔒 Kontrolle (Verschluss) · 👤 Wachkraft vor Ort 18:00-22:00 (mit Hund) · 👁 10× Kontrolle · 👁 2-3× Kontrolle pro Woche",
+     "Kontrolle (Verschluss) · Wachkraft vor Ort 18:00-22:00 (mit Hund) · 10× Kontrolle · 2-3× Kontrolle pro Woche",
+     [
+      "K",
+      "K",
+      "K",
+      "K",
+      "zu",
+      "K",
+      "K",
+      "W"
+     ]
+    ],
+    "2026-12-13": [
+     "🔒 Kontrolle (Verschluss) · 👤 Wachkraft vor Ort 18:00-22:00 (mit Hund) · 👁 10× Kontrolle · 👁 2-3× Kontrolle pro Woche",
+     "Kontrolle (Verschluss) · Wachkraft vor Ort 18:00-22:00 (mit Hund) · 10× Kontrolle · 2-3× Kontrolle pro Woche",
+     [
+      "K",
+      "K",
+      "K",
+      "K",
+      "zu",
+      "K",
+      "K",
+      "W"
+     ]
+    ],
+    "2026-12-29": [
+     "🔒 Kontrolle (Verschluss) (scharf schalten) · 🔓 Aufschluss 05:30 · 👁 9× Kontrolle · 👁 2-3× Kontrolle pro Woche",
+     "Kontrolle (Verschluss) (scharf schalten) · Aufschluss 05:30 · 9× Kontrolle · 2-3× Kontrolle pro Woche",
+     [
+      "K",
+      "zu",
+      "auf",
+      "K",
+      "K",
+      "K",
+      "K"
+     ]
+    ],
+    "2027-03-19": [
+     "🔒 Kontrolle (Verschluss) (scharf schalten) · 🔒 Kontrolle (Verschluss) · 🔒 Kontrolle (Verschluss) · 🔓 Aufschluss 05:30 · 👤 Wachkraft vor Ort · 👁 9× Kontrolle · 👁 2-3× Kontrolle pro Woche",
+     "Kontrolle (Verschluss) (scharf schalten) · Kontrolle (Verschluss) · Kontrolle (Verschluss) · Aufschluss 05:30 · Wachkraft vor Ort · 9× Kontrolle · 2-3× Kontrolle pro Woche",
+     [
+      "K",
+      "zu",
+      "auf",
+      "zu",
+      "K",
+      "K",
+      "W",
+      "K",
+      "zu",
+      "K"
+     ]
+    ],
+    "2027-04-06": [
+     "🔒 Kontrolle (Verschluss) (scharf schalten) · 🔒 Kontrolle (Verschluss) · 🔓 Aufschluss 05:30 · 👤 Wachkraft vor Ort · 👁 8× Kontrolle · 👁 2-3× Kontrolle pro Woche",
+     "Kontrolle (Verschluss) (scharf schalten) · Kontrolle (Verschluss) · Aufschluss 05:30 · Wachkraft vor Ort · 8× Kontrolle · 2-3× Kontrolle pro Woche",
+     [
+      "K",
+      "zu",
+      "auf",
+      "zu",
+      "K",
+      "K",
+      "W",
+      "K"
+     ]
+    ],
+    "2027-06-27": [
+     "🔒 Kontrolle (Verschluss) · 🔒 Kontrolle (Verschluss) · 👤 Wachkraft vor Ort 18:00-22:00 (mit Hund) · 👁 7× Kontrolle · 👁 2-3× Kontrolle pro Woche",
+     "Kontrolle (Verschluss) · Kontrolle (Verschluss) · Wachkraft vor Ort 18:00-22:00 (mit Hund) · 7× Kontrolle · 2-3× Kontrolle pro Woche",
+     [
+      "K",
+      "zu",
+      "K",
+      "K",
+      "zu",
+      "K",
+      "W"
+     ]
+    ]
+   },
+   "sommer": {
+    "2026-03-28": false,
+    "2026-03-29": true,
+    "2026-10-24": true,
+    "2026-10-25": false,
+    "2027-03-28": true
+   },
+   "termine": [
+    {
+     "zeit": "22:00",
+     "tage": []
+    },
+    {
+     "zeit": "05:30",
+     "tage": [
+      "Mo",
+      "Di",
+      "Mi",
+      "Do",
+      "Fr"
+     ]
+    },
+    {
+     "zeit": "23:15",
+     "tage": [
+      "Mo",
+      "Sa",
+      "So"
+     ]
+    }
+   ],
+   "termine_txt": "22:00\n05:30; Mo,Di,Mi,Do,Fr",
+   "zf": [
+    {
+     "von": "18:00",
+     "bis": "22:00",
+     "tage": []
+    },
+    {
+     "von": "08:00",
+     "bis": "09:30",
+     "tage": [
+      "Sa",
+      "So"
+     ]
+    }
+   ],
+   "zf_txt": "18:00-22:00; Mo,Di",
+   "import": {
+    "101": [
+     {
+      "art": "K",
+      "anzahl": 2,
+      "tage": [
+       "Mo",
+       "Di",
+       "Mi",
+       "Do",
+       "Fr"
+      ],
+      "saison": "sommer"
+     },
+     {
+      "art": "zu",
+      "anzahl": 1,
+      "tage": [
+       "Mo",
+       "Di",
+       "Mi",
+       "Do",
+       "Fr"
+      ],
+      "monate": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "text": "Tor"
+     }
+    ],
+    "102": [
+     {
+      "art": "K",
+      "anzahl": 3,
+      "je": "Woche",
+      "tage": [
+       "Mo",
+       "Di",
+       "Mi",
+       "Do",
+       "Fr",
+       "Sa",
+       "So"
+      ]
+     }
+    ],
+    "104": [
+     {
+      "art": "auf",
+      "anzahl": 1,
+      "tage": [
+       "Mo"
+      ],
+      "text": "Frage"
+     }
+    ]
+   },
+   "import_fehler": [
+    "Zeile 5: zu wenige Spalten (bitte die Tabelle direkt aus Word/Excel kopieren): x\ty",
+    "Zeile 6: Objekt oder 'Was' fehlt: 103\t\t\t\t\tMo"
+   ],
+   "kat": [
+    {
+     "name": "Einbruch",
+     "wichtig": true,
+     "foto": true
+    },
+    {
+     "name": "Brand",
+     "wichtig": true,
+     "foto": false
+    },
+    {
+     "name": "Sonst",
+     "wichtig": false,
+     "foto": true
+    },
+    {
+     "name": "Nur Name",
+     "wichtig": false,
+     "foto": false
+    },
+    {
+     "name": "X",
+     "wichtig": true,
+     "foto": false
+    }
+   ],
+   "kat_txt": "Einbruch; wichtig; Foto\nSonst; normal; Foto",
+   "ohne_tour": [
+    "auf"
+   ],
+   "termine_fehler": [
+    "Ungültige Uhrzeit: '25:00' (Format HH:MM)",
+    "Ungültiger Wochentag: 'Xx' (Mo, Di, Mi, Do, Fr, Sa, So)",
+    "Ungültige Tage: 'Mo-Xx' (Mo, Di, Mi, Do, Fr, Sa, So)",
+    "Ungültige Uhrzeit: 'abc' (Format HH:MM)"
+   ],
+   "zf_fehler": [
+    "Ungültiges Zeitfenster: '18:00' (Format HH:MM-HH:MM)",
+    "Ungültiges Zeitfenster: '18:00-25:00' (Format HH:MM-HH:MM)"
+   ]
+  },
+  "stamm": {
+   "status": {
+    "e3": {
+     "gesichtet": true
+    },
+    "e1": {
+     "gesichtet": false,
+     "_ts": {
+      "gesichtet": 20.0
+     }
+    },
+    "e2": {
+     "gemailt": "x",
+     "korr": 1,
+     "_ts": {
+      "gemailt": 5.0
+     }
+    }
+   },
+   "status2": {
+    "e3": {
+     "gesichtet": true
+    },
+    "e1": {
+     "gesichtet": false,
+     "_ts": {
+      "gesichtet": 20.0
+     }
+    },
+    "e2": {
+     "gemailt": "y",
+     "korr": 1,
+     "_ts": {
+      "gemailt": 5.0
+     }
+    }
+   },
+   "mit": {
+    "objekte": [
+     {
+      "id": "1",
+      "name": "A2",
+      "info": "neu lokal"
+     },
+     {
+      "id": "4",
+      "name": "D"
+     },
+     {
+      "id": "3",
+      "name": "C"
+     }
+    ],
+    "touren": [],
+    "config": {
+     "qrKey": "k2",
+     "kategorien": [
+      {
+       "name": "a"
+      },
+      {
+       "name": "b"
+      }
+     ],
+     "x": 2,
+     "neu": null
+    }
+   },
+   "ohne": {
+    "objekte": [
+     {
+      "id": "1",
+      "name": "A2",
+      "info": "alt"
+     },
+     {
+      "id": "2",
+      "name": "B"
+     },
+     {
+      "id": "4",
+      "name": "D"
+     },
+     {
+      "id": "3",
+      "name": "C"
+     }
+    ],
+    "touren": [],
+    "config": {
+     "qrKey": "k2",
+     "kategorien": [
+      {
+       "name": "a"
+      }
+     ],
+     "x": 2,
+     "neu": null
+    }
+   },
+   "k1": [],
+   "k2": [],
+   "cfg": {
+    "kategorien": [
+     {
+      "name": "Tür/Tor offen"
+     },
+     {
+      "name": "Türen/Tore kaputt"
+     },
+     {
+      "name": "Tor zu"
+     },
+     {
+      "name": "Platzverweis erteilt",
+      "wichtig": false,
+      "foto": false
+     },
+     {
+      "name": "Scharfschaltung nicht möglich",
+      "wichtig": true,
+      "foto": true
+     },
+     {
+      "name": "Sonstiges"
+     }
+    ],
+    "tuerTorUmbenannt": true,
+    "platzverweisErgaenzt": true,
+    "scharfErgaenzt": true
+   },
+   "tuer": [
+    "Tür/Tor offen",
+    "Türen/Tore",
+    "Tür/Tor",
+    "Haustür und Türen/Tore"
+   ],
+   "gilt": [],
+   "hv": [
+    true,
+    false,
+    true,
+    false,
+    false
+   ],
+   "fotoid": [
+    "HV2026",
+    "HV2026"
+   ]
+  },
+  "verschiedenes": {
+   "body": [
+    "Sehr geehrte Damen und Herren,\n\nbei der Kontrolle Ihres Objekts Alpha (100) gab es folgende Meldung:\n\nKontrolle am 25.11.2026 um 22:10 Uhr:\n  - 22:10 Uhr: Kontrolle ohne Besonderheiten\n  - 22:11 Uhr: Kontrollpunkt 100-01 – Hof\n  - 22:12 Uhr: Einbruch: Tür offen (Fotos 1–2)\n  - 22:13 Uhr: Vandalismus (Foto 3)\n25.11.2026 23:00 Uhr: alles ruhig\n\nDie Fotos (3) finden Sie im Anhang. Die Nummer in Klammern hinter einer Meldung steht auch im Namen des Fotos.\n\nMit freundlichen Grüßen",
+    "Sehr geehrte Damen und Herren,\n\nbei der Kontrolle Ihres Objekts Alpha (100) gab es folgende Meldung:\n\nKontrolle am 25.11.2026 um 22:10 Uhr:\n  - 22:10 Uhr: Kontrolle ohne Besonderheiten\n  - 22:11 Uhr: Kontrollpunkt 100-01 – Hof\n  - 22:12 Uhr: Einbruch: Tür offen\n  - 22:13 Uhr: Vandalismus\n25.11.2026 23:00 Uhr: alles ruhig\n\nGruß",
+    "Sehr geehrte Damen und Herren,\n\nbei der Kontrolle Ihres Objekts Alpha (100) gab es folgende Meldung:\n\n25.11.2026 22:13 Uhr: Vandalismus (Foto 1)\n\nDie Fotos (1) finden Sie im Anhang. Die Nummer in Klammern hinter einer Meldung steht auch im Namen des Fotos.\n\n"
+   ],
+   "att": [
+    [
+     "a.jpg",
+     "Foto_01_2212-Einbruch_100_20261125.jpg"
+    ],
+    [
+     "b.jpg",
+     "Foto_02_2212-Einbruch_100_20261125.jpg"
+    ],
+    [
+     "c.jpg",
+     "Foto_03_2213-Vandalismus_100_20261125.jpg"
+    ]
+   ],
+   "touren_csv": [
+    1,
+    4,
+    [
+     {
+      "name": "Nacht 2",
+      "revier": "2",
+      "objekte": [
+       "103"
+      ],
+      "verschluss": [],
+      "aufschluss": []
+     },
+     {
+      "name": "Nacht 1",
+      "revier": "9",
+      "objekte": [
+       "7"
+      ],
+      "verschluss": [],
+      "aufschluss": []
+     }
+    ],
+    [
+     {
+      "id": "103",
+      "name": "Drei"
+     },
+     {
+      "id": "101",
+      "name": "",
+      "adresse": "",
+      "email": "",
+      "gruppe": "",
+      "kontrollpunkte": [],
+      "termine": [],
+      "link": ""
+     },
+     {
+      "id": "102",
+      "name": "",
+      "adresse": "",
+      "email": "",
+      "gruppe": "",
+      "kontrollpunkte": [],
+      "termine": [],
+      "link": ""
+     },
+     {
+      "id": "103 x",
+      "name": "",
+      "adresse": "",
+      "email": "",
+      "gruppe": "",
+      "kontrollpunkte": [],
+      "termine": [],
+      "link": ""
+     },
+     {
+      "id": "7",
+      "name": "",
+      "adresse": "",
+      "email": "",
+      "gruppe": "",
+      "kontrollpunkte": [],
+      "termine": [],
+      "link": ""
+     }
+    ]
+   ],
+   "objekte_csv": [
+    2,
+    1,
+    1,
+    0,
+    [
+     {
+      "id": "103",
+      "name": "Drei",
+      "adresse": "alt",
+      "email": "",
+      "gruppe": ""
+     },
+     {
+      "id": "0101",
+      "kontrollpunkte": [],
+      "link": "",
+      "name": "Müller",
+      "adresse": "Weg 1",
+      "email": "m@x.de",
+      "gruppe": "2"
+     },
+     {
+      "id": "0102;a",
+      "kontrollpunkte": [],
+      "link": "",
+      "name": "",
+      "adresse": "",
+      "email": "",
+      "gruppe": ""
+     },
+     {
+      "id": "7",
+      "kontrollpunkte": [],
+      "link": "",
+      "name": "Sieben",
+      "adresse": "Gasse",
+      "email": "",
+      "gruppe": ""
+     }
+    ]
+   ],
+   "abgelaufen": [
+    3,
+    [
+     {
+      "id": "t1",
+      "objekte": [
+       "2"
+      ],
+      "verschluss": [
+       0
+      ],
+      "aufschluss": [],
+      "name": "A"
+     },
+     {
+      "id": "t2",
+      "objekte": [
+       "2"
+      ],
+      "name": "B"
+     }
+    ]
+   ],
+   "befehle": [
+    "08.12. 22:05  5 Fünf aus „Nacht A“ entfernt (von Ann)",
+    "08.12. 22:05  6 zu „tx“ hinzugefügt",
+    "08.12. 22:05  5 Fünf von „Nacht A“ an „t9“ übergeben",
+    "08.12. 22:05  „Nacht A“ zugewiesen an – (Zuweisung gelöscht)",
+    "08.12. 22:05  „Nacht A“ zugewiesen an Bob (von X)",
+    "08.12. 22:05  was"
+   ],
+   "zeit": 1796763900000,
+   "maps": [
+    "https://www.openstreetmap.org/?mlat=48.100000&mlon=11.500000#map=18/48.100000/11.500000",
+    "",
+    "",
+    "https://www.openstreetmap.org/?mlat=52.520007&mlon=13.404954#map=18/52.520007/13.404954"
+   ]
+  }
+ }
+}

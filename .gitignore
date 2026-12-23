@@ -1,0 +1,23 @@
+# Bauergebnisse
+bin/
+obj/
+build/
+.gradle/
+.kotlin/
+publish/
+ausgabe/
+*.apk
+*.exe
+
+# Zugangsdaten und Signierschlüssel gehören nie ins Repository
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+settings.json
+
+.vs/
+.idea/
+*.user

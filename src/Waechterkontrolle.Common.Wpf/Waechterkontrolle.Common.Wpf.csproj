@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Aussehen (hell/dunkel) und Steuerelemente -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Waechterkontrolle.Common\Waechterkontrolle.Common.csproj" />
+  </ItemGroup>
+</Project>
