@@ -23,12 +23,16 @@ Die Lizenz dieses Projekts gilt nicht für die folgenden Bestandteile. Für sie 
 | [OkHttp](https://github.com/square/okhttp), [Okio](https://github.com/square/okio) | Apache 2.0 | Square, Inc. |
 | [ZXing](https://github.com/zxing/zxing) | Apache 2.0 | ZXing authors |
 | [ZXing Android Embedded](https://github.com/journeyapps/zxing-android-embedded) | Apache 2.0 | ZXing authors, Journey Mobile |
+| [Public Suffix List](https://publicsuffix.org/list/) (in OkHttp enthalten) | MPL 2.0 | Mozilla Foundation und Mitwirkende |
+
+Dieselben Angaben und Lizenztexte zeigt die App auf der Startseite unter „Lizenzen“.
 
 Der Gradle Wrapper im Quellcode steht unter Apache 2.0 (Gradle, Inc.).
 
 ## Lizenztexte
 
 - Apache License 2.0: [docs/Apache-2.0.txt](docs/Apache-2.0.txt)
+- Mozilla Public License 2.0: [docs/MPL-2.0.txt](docs/MPL-2.0.txt)
 - MIT License (jeweils mit dem oben genannten Rechteinhaber):
 
 > Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:

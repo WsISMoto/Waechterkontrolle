@@ -381,6 +381,8 @@ fun StartScreen(onStarted: () -> Unit, onAdmin: () -> Unit, onSettings: () -> Un
     var beifahrer by remember { mutableStateOf("") }
     var adminDlg by remember { mutableStateOf(false) }
     if (adminDlg) AdminLoginDialog(onDismiss = { adminDlg = false }, onOk = { adminDlg = false; onAdmin() })
+    var lizenzDlg by remember { mutableStateOf(false) }
+    if (lizenzDlg) LizenzDialog { lizenzDlg = false }
     // Wer fährt gerade welche Tour? Eine Tour, die ein anderer fährt, ist gesperrt (der Admin darf trotzdem).
     LaunchedEffect(Unit) { App.ladeFahrerStatus() }
     val belegt = App.belegteTouren()
@@ -442,7 +444,25 @@ fun StartScreen(onStarted: () -> Unit, onAdmin: () -> Unit, onSettings: () -> Un
                 onStarted()
             },
         ) { Text("Kontrolle starten") }
+        TextButton(onClick = { lizenzDlg = true }) { Text("Lizenzen") }
     }
+}
+
+/** Lizenztexte der App und der enthaltenen Bibliotheken (res/raw/lizenzen.txt, passend zu DRITTLIZENZEN.md). */
+@Composable
+fun LizenzDialog(onDismiss: () -> Unit) {
+    val ctx = LocalContext.current
+    val absaetze = remember { ctx.resources.openRawResource(R.raw.lizenzen).bufferedReader().use { r -> r.readLines().filter { it.isNotBlank() } } }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Lizenzen") },
+        text = {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(absaetze) { Text(it, style = MaterialTheme.typography.bodySmall) }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Schließen") } },
+    )
 }
 
 // ---------------------------------------------------------------------- Tour
