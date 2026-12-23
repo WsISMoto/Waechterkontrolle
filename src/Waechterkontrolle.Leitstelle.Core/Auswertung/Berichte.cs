@@ -11,11 +11,11 @@ public static class Berichte
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
-    public static readonly string[] ZeitKopf = ["Datum", "Fahrzeug", "Fahrer", "Beifahrer", "Objekt", "Name", "Beginn", "Ende", "Min. am Objekt", "geschätzt", "Fahrt davor (Min.)"];
-    public static readonly string[] ZeitSummeKopf = ["Auswertung je", "Gruppe", "Besuche", "Ø Min. am Objekt", "davon geschätzt", "Fahrten", "Ø Min. Fahrt"];
+    public static readonly string[] ZeitKopf = ["Datum", "Fahrer", "Beifahrer", "Objekt", "Name", "Beginn", "Ende", "Min. am Objekt", "geschätzt", "Fahrt davor (Min.)"];
+    public static readonly string[] ZeitSummeKopf = ["Fahrer", "Besuche", "Ø Min. am Objekt", "davon geschätzt", "Fahrten", "Ø Min. Fahrt"];
 
     public static object?[] ZeitZeile(Besuch b) =>
-        [b.Beginn.ToString("dd.MM.yyyy", Inv), b.Fahrzeug, b.Fahrer, b.Beifahrer, b.Objekt, b.ObjektName, b.Beginn.ToString("HH:mm", Inv), b.Ende.ToString("HH:mm", Inv),
+        [b.Beginn.ToString("dd.MM.yyyy", Inv), b.Fahrer, b.Beifahrer, b.Objekt, b.ObjektName, b.Beginn.ToString("HH:mm", Inv), b.Ende.ToString("HH:mm", Inv),
          b.Minuten, b.Geschaetzt ? "ja" : "", b.FahrtMin is { } f ? f : ""];
 
     /// <summary>Excel mit Blatt „Zusammenfassung“ und „Besuche“.</summary>
@@ -23,7 +23,7 @@ public static class Berichte
     {
         var summe = new List<object?[]> { ZeitSummeKopf.Cast<object?>().ToArray() };
         foreach (var z in Zeiten.Zusammenfassen(besuche))
-            summe.Add([z.Art, z.Gruppe, (long)z.Besuche, z.MinutenSchnitt, (long)z.Geschaetzt, (long)z.Fahrten, z.FahrtSchnitt is { } s ? s : ""]);
+            summe.Add([z.Fahrer, (long)z.Besuche, z.MinutenSchnitt, (long)z.Geschaetzt, (long)z.Fahrten, z.FahrtSchnitt is { } s ? s : ""]);
         var liste = new List<object?[]> { ZeitKopf.Cast<object?>().ToArray() };
         liste.AddRange(besuche.Select(ZeitZeile));
         static double[] B(string[] k) => [.. k.Select(x => (double)Math.Max(12, x.Length + 2))];
@@ -36,10 +36,10 @@ public static class Berichte
         static string F(string f) => f.IndexOfAny([';', '"', '\r', '\n']) >= 0 ? "\"" + f.Replace("\"", "\"\"") + "\"" : f;
         var sb = new StringBuilder("\uFEFF");
         void Zeile(IEnumerable<string> z) => sb.Append(string.Join(";", z.Select(F))).Append("\r\n");
-        Zeile(["Datum", "Zeit", "Revier", "Objekt", "Objektname", "Art", "Eintrag", "Mitarbeiter", "Fahrzeug", "Fester Termin", "Wichtig", "Fotos"]);
+        Zeile(["Datum", "Zeit", "Revier", "Objekt", "Objektname", "Art", "Eintrag", "Mitarbeiter", "Fester Termin", "Wichtig", "Fotos"]);
         foreach (var e in events.OrderBy(e => e.Zeit))
             Zeile([e.Ortszeit.ToString("dd.MM.yyyy", Inv), e.Ortszeit.ToString("HH:mm", Inv), e["revier"], e.Objekt, e["objektName"], Auswertung.ArtText(e.Typ),
-                   Auswertung.Text(e), e["mitarbeiter"], e["fahrzeug"], (e["termin"] + " " + e["terminStatus"]).Trim(), J.Haken(e.Daten, "wichtig") ? "ja" : "",
+                   Auswertung.Text(e), e["mitarbeiter"], (e["termin"] + " " + e["terminStatus"]).Trim(), J.Haken(e.Daten, "wichtig") ? "ja" : "",
                    J.Liste(e.Daten, "fotos").Count.ToString(Inv)]);
         return sb.ToString();
     }

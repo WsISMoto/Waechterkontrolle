@@ -88,8 +88,6 @@ import kotlinx.coroutines.launch
 import java.io.File
 import java.util.UUID
 
-/** Auswahl beim Fahrzeug, wenn ohne Fahrzeug kontrolliert wird. */
-const val OHNE_PKW = "Kein PKW (zu Fuß)"
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -272,43 +270,6 @@ fun StatusLine() {
     Text("${App.status}$offen", style = MaterialTheme.typography.bodySmall)
 }
 
-/** Auswahl wie bei Fahrer/Fahrzeug: Antippen wählt und schließt das Fenster. Wert = Kürzel ("3"); "sperren" = beim anderen Mitarbeiter schon vergeben. */
-@Composable
-fun MultiPicker(label: String, options: List<String>, value: String, sperren: String = "", onChange: (String) -> Unit) {
-    var open by remember { mutableStateOf(false) }
-    val gewaehlt = value.split(",").filter { it.isNotBlank() }
-    val belegt = sperren.split(",").filter { it.isNotBlank() }.toSet()
-    Box(Modifier.fillMaxWidth()) {
-        OutlinedTextField(
-            value = gewaehlt.joinToString(", ").ifEmpty { "–" }, onValueChange = {}, readOnly = true,
-            label = { Text(label) }, modifier = Modifier.fillMaxWidth(), trailingIcon = { Text("▾") },
-        )
-        Box(Modifier.matchParentSize().clickable { open = true })
-    }
-    if (open) {
-        AlertDialog(
-            onDismissRequest = { open = false },
-            title = { Text(label) },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    options.forEach { o ->
-                        val frei = o !in belegt
-                        Row(
-                            Modifier.fillMaxWidth().clickable(enabled = frei) { onChange(o); open = false },
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            RadioButton(selected = o in gewaehlt, enabled = frei, onClick = null)
-                            Text(o + if (frei) "" else "  (beim anderen vergeben)", Modifier.padding(start = 8.dp, top = 10.dp, bottom = 10.dp))
-                        }
-                    }
-                }
-            },
-            confirmButton = {},
-            dismissButton = { TextButton(onClick = { onChange(""); open = false }) { Text("Keine") } },
-        )
-    }
-}
-
 @Composable
 fun Picker(label: String, value: String, options: List<String>, onChange: (String) -> Unit) {
     if (options.isEmpty()) {
@@ -414,15 +375,10 @@ fun StartScreen(onStarted: () -> Unit, onAdmin: () -> Unit, onSettings: () -> Un
     val frei = "Freie Kontrolle (alle Objekte)"
     val alleTouren = App.tourenJetzt()
     var tour by remember { mutableStateOf<Tour?>(null) }
-    // Felder starten leer: jeder trägt Namen, Funk, Bodycam und Fahrzeug selbst ein
+    // Felder starten leer: jeder trägt seinen Namen selbst ein
     var fahrer by remember { mutableStateOf("") }
     val touren = alleTouren.sortedByDescending { fahrer.isNotBlank() && fahrer in App.fahrerVon(it) }   // eigene Tour zuerst
     var beifahrer by remember { mutableStateOf("") }
-    var funk by remember { mutableStateOf("") }
-    var bodycam by remember { mutableStateOf("") }
-    var bfunk by remember { mutableStateOf("") }
-    var bbodycam by remember { mutableStateOf("") }
-    var fahrzeug by remember { mutableStateOf("") }
     var adminDlg by remember { mutableStateOf(false) }
     if (adminDlg) AdminLoginDialog(onDismiss = { adminDlg = false }, onOk = { adminDlg = false; onAdmin() })
     // Wer fährt gerade welche Tour? Eine Tour, die ein anderer fährt, ist gesperrt (der Admin darf trotzdem).
@@ -477,27 +433,12 @@ fun StartScreen(onStarted: () -> Unit, onAdmin: () -> Unit, onSettings: () -> Un
         tour?.let { t -> App.fahrerVon(t).takeIf { it.isNotEmpty() && fahrer !in it }?.let { Text("Diese Tour ist eingeteilt für: ${it.joinToString(" / ")}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.tertiary) } }
         val beiOptions = if (App.mitarbeiter.isEmpty()) emptyList() else listOf("–") + App.mitarbeiter
         Picker("Name Beifahrer", beifahrer, beiOptions) { beifahrer = if (it == "–") "" else it }
-        Text("Ausrüstung Fahrer", style = MaterialTheme.typography.titleSmall)
-        MultiPicker("Funkgerät", App.funkgeraete, funk, sperren = bfunk) { funk = it }
-        MultiPicker("Bodycam", App.bodycams, bodycam, sperren = bbodycam) { bodycam = it }
-        if (beifahrer.isNotBlank()) {
-            Text("Ausrüstung Beifahrer", style = MaterialTheme.typography.titleSmall)
-            MultiPicker("Funkgerät", App.funkgeraete, bfunk, sperren = funk) { bfunk = it }
-            MultiPicker("Bodycam", App.bodycams, bbodycam, sperren = bodycam) { bbodycam = it }
-        }
-        // „Kein PKW“: Kontrolle zu Fuß oder ohne Fahrzeug
-        val fzListe = App.fahrzeuge
-        Picker("Fahrzeug", fahrzeug, if (fzListe.isEmpty()) emptyList() else fzListe + OHNE_PKW) { fahrzeug = it }
-        if (fzListe.isEmpty() && fahrzeug != OHNE_PKW) TextButton(onClick = { fahrzeug = OHNE_PKW }) { Text("🚶 $OHNE_PKW") }
         Button(
-            enabled = !gesperrt && fahrer.isNotBlank() && fahrzeug.isNotBlank(),
+            enabled = !gesperrt && fahrer.isNotBlank(),
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
             onClick = {
-                App.saveLast("fahrer", fahrer); App.saveLast("beifahrer", beifahrer); App.saveLast("funk", funk)
-                App.saveLast("bodycam", bodycam); App.saveLast("fahrzeug", fahrzeug)
-                if (beifahrer.isBlank()) { bfunk = ""; bbodycam = "" }
-                App.saveLast("bfunk", bfunk); App.saveLast("bbodycam", bbodycam)
-                App.startEinsatz(tour, fahrer, beifahrer, funk, bodycam, fahrzeug, bfunk, bbodycam)
+                App.saveLast("fahrer", fahrer); App.saveLast("beifahrer", beifahrer)
+                App.startEinsatz(tour, fahrer, beifahrer)
                 onStarted()
             },
         ) { Text("Kontrolle starten") }
@@ -614,11 +555,7 @@ fun TourScreen(onObjekt: (String) -> Unit, onAnsicht: (String, Int) -> Unit, onA
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(s.tourName, style = MaterialTheme.typography.headlineSmall)
                     Text(
-                        s.fahrer + (if (s.beifahrer.isNotBlank()) " / ${s.beifahrer}" else "") +
-                            " • ${s.fahrzeug}" + (if (s.funk.isNotBlank()) " • Funk ${s.funk}" else "") +
-                            (if (s.bodycam.isNotBlank()) " • Bodycam ${s.bodycam}" else "") +
-                            (if (s.bfunk.isNotBlank()) " • Beifahrer Funk ${s.bfunk}" else "") +
-                            (if (s.bbodycam.isNotBlank()) " • Beifahrer Bodycam ${s.bbodycam}" else ""),
+                        s.fahrer + (if (s.beifahrer.isNotBlank()) " / ${s.beifahrer}" else ""),
                         style = MaterialTheme.typography.bodySmall,
                     )
                     StatusLine()
@@ -1967,7 +1904,7 @@ fun AdminScreen(onBack: () -> Unit) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text((if (f.ende) "✔ " else "🚗 ") + f.fahrer + (if (f.beifahrer.isNotBlank()) " / ${f.beifahrer}" else ""),
                             style = MaterialTheme.typography.titleSmall)
-                        Text("${f.tour} • ${f.fahrzeug}", style = MaterialTheme.typography.bodySmall)
+                        Text(f.tour, style = MaterialTheme.typography.bodySmall)
                         Text("Start ${hhmm(f.start)} • " + (if (f.ende) "beendet ${hhmm(f.zeit)}" else "zuletzt aktiv vor $minuten Min" + (if (minuten > 30) " (evtl. offline)" else "")),
                             style = MaterialTheme.typography.bodySmall)
                         Text("$erledigt von $gesamt Stopps angefahren" + (if (f.aktiv.isNotBlank()) " • gerade bei ${f.aktiv}" else ""),

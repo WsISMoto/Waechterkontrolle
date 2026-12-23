@@ -49,7 +49,7 @@ public sealed class LeitstelleDaten
         d.Objekte = J.ObjektListe(Jsonhife.Laden(d.Datei("objekte.json")));
         d.Touren = J.ObjektListe(Jsonhife.Laden(d.Datei("touren.json")));
         d.Config = Jsonhife.Laden(d.Datei("config.json")) as JsonObject
-                   ?? new JsonObject { ["fahrzeuge"] = new JsonArray(), ["mitarbeiter"] = new JsonArray() };
+                   ?? new JsonObject { ["mitarbeiter"] = new JsonArray() };
         d.Status = Jsonhife.Laden(d.Datei("status.json")) as JsonObject ?? new JsonObject();
         d.Basis = Jsonhife.Laden(d.Datei("sync_basis.json")) as JsonObject;
         return d;

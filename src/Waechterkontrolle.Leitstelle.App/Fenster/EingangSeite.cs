@@ -162,7 +162,7 @@ public sealed class EingangSeite : Seite
             zeilen.Add(new Ui.Zeile([e.Ortszeit.ToString("dd.MM.yyyy HH:mm"), Wer(e), e.Objekt, Auswertung.GruppenArt(g),
                 Auswertung.GruppenText(g, "  |  ").Replace("\n", " "), termin, wichtig ? "ja" : "", gesichtet ? "ja" : "", gemailt], farbe));
             _exportZeilen.Add([e.Ortszeit.ToString("dd.MM.yyyy"), e.Ortszeit.ToString("HH:mm"), e.Objekt, e["objektName"], Auswertung.GruppenArt(g),
-                Auswertung.GruppenText(g, "\n"), Wer(e), e["fahrzeug"], termin, wichtig ? "ja" : "", gesichtet ? "ja" : "", gemailt]);
+                Auswertung.GruppenText(g, "\n"), Wer(e), termin, wichtig ? "ja" : "", gesichtet ? "ja" : "", gemailt]);
             _gezeigt.Add(g);
         }
         _tabelle.ItemsSource = zeilen;
@@ -179,11 +179,11 @@ public sealed class EingangSeite : Seite
         var o = _objekt.Text.Trim();
         var dlg = new SaveFileDialog { DefaultExt = ".xlsx", Filter = "Excel|*.xlsx", FileName = $"Kontrollen{(o.Length > 0 ? "_" + o : "")}_{DateTime.Today:yyyy-MM-dd}.xlsx" };
         if (dlg.ShowDialog(H.Fenster) != true) return;
-        string[] kopf = ["Datum", "Zeit", "Objekt", "Objektname", "Art", "Text", "Mitarbeiter", "Fahrzeug", "Fester Termin", "Wichtig", "Gesichtet", "Kunde gemailt"];
-        double[] breiten = [11, 7, 8, 10, 24, 22, 60, 24, 12, 18, 8, 9, 16];
+        string[] kopf = ["Datum", "Zeit", "Objekt", "Objektname", "Art", "Text", "Mitarbeiter", "Fester Termin", "Wichtig", "Gesichtet", "Kunde gemailt"];
+        double[] breiten = [11, 7, 10, 24, 22, 60, 24, 18, 8, 9, 16];
         try
         {
-            Xlsx.Schreiben(dlg.FileName, [new Blatt("Kontrollen", [kopf.Cast<object?>().ToArray(), .. _exportZeilen], breiten, [6])]);
+            Xlsx.Schreiben(dlg.FileName, [new Blatt("Kontrollen", [kopf.Cast<object?>().ToArray(), .. _exportZeilen], breiten, [5])]);
             Oeffnen(dlg.FileName);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)

@@ -24,7 +24,7 @@ public class AuswertungTests
         for (var i = 0; i < ist.Count; i++)
         {
             var (r, s) = (ist[i], S(soll[i]));
-            Assert.Equal([s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7]], [r.Id, r.Revier, r.Tour, r.Fahrer, r.Beifahrer, r.Fahrzeug, r.Funk, r.Bodycam]);
+            Assert.Equal([s[0], s[1], s[2], s[3], s[4]], [r.Id, r.Revier, r.Tour, r.Fahrer, r.Beifahrer]);
             Assert.Equal(DateTimeOffset.Parse(s[8]), r.Start);
             Assert.Equal(soll[i]![9] is null ? null : DateTimeOffset.Parse(s[9]), r.Ende);
             Assert.Equal(int.Parse(s[10]), r.Objekte);

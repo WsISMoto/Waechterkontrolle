@@ -2,9 +2,9 @@
 
 # Wächterkontrolle
 
-Wächterkontrollsystem für Wachdienste und Revierstreifen: Die Streife scannt mit dem Handy QR-Codes an den Kontrollpunkten, die Leitstelle plant am Windows-PC die Touren und wertet die Kontrollen aus. Der Austausch läuft über eure eigene [Nextcloud](https://nextcloud.com/). Ein weiterer Server oder ein Abo ist nicht nötig.
+Wächterkontrollsystem für Wachdienste und Revierstreifen: Die Streife scannt mit dem Handy QR-Codes an den Kontrollpunkten, die Leitstelle plant am Windows-PC die Touren und wertet die Kontrollen aus. Der Austausch läuft über eine [Nextcloud](https://nextcloud.com/), selbst betrieben oder [bei einem Anbieter gemietet](#welche-cloud-geht).
 
-*QR-code based guard tour system (Android app + Windows control centre) that syncs through your own Nextcloud. User interface and guide are in German.*
+*QR-code based guard tour system (Android app + Windows control centre) that syncs through a Nextcloud (self-hosted or rented). User interface and guide are in German.*
 
 Das Projekt ist **mit Hilfe von KI und einem Wachdienst** entstanden.
 
@@ -35,7 +35,20 @@ Alle Namen und Adressen in den Bildern sind erfunden.
 
 ## Einrichten
 
-Plant für die erste Einrichtung etwa eine Stunde ein. Ihr braucht eine Nextcloud mit **https**-Adresse, einen Windows-PC, ein Android-Handy und für Kundenmails die SMTP-Daten eures Mailanbieters.
+Plant für die erste Einrichtung etwa eine Stunde ein. Ihr braucht eine Nextcloud mit **https**-Adresse (eigene oder gemietete, siehe unten), einen Windows-PC, ein Android-Handy und für Kundenmails die SMTP-Daten eures Mailanbieters.
+
+### Welche Cloud geht?
+
+Ihr müsst **keinen eigenen Server** betreiben.
+
+| Cloud | Geht das? |
+|---|---|
+| Eigene Nextcloud | ja |
+| Gemietete Nextcloud bei einem Hoster eurer Wahl | ja, wenn ihr dort App-Passwörter anlegen könnt |
+| ownCloud 10 | sollte gehen, weil die Schnittstelle dieselbe ist; nicht getestet |
+| Google Drive, OneDrive, Dropbox, iCloud, reine WebDAV-Speicher | nein, dafür müsste der Quellcode angepasst werden |
+
+Wer eine andere Cloud anbinden möchte, findet den Zugriff in `src/Waechterkontrolle.Common/Nextcloud/WebDav.cs` (Leitstelle) und in der Klasse `Dav` in `app/src/main/java/de/waechterkontrolle/streife/App.kt` (App).
 
 ### 1. Nextcloud vorbereiten
 
@@ -50,7 +63,7 @@ Einen Ordner müsst ihr nicht anlegen. Das macht die Leitstelle beim ersten Spei
 1. `Waechterkontrolle-Leitstelle-Setup-….exe` [herunterladen](https://github.com/WsISMoto/Waechterkontrolle/releases/latest) und starten. Das Setup ist nicht mit einem gekauften Zertifikat signiert. Windows zeigt deshalb „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**.
 2. Beim ersten Start Nextcloud-Adresse, Benutzer und App-Passwort eintragen, dann **Testen & speichern**.
 3. Die Frage nach der ersten Einrichtung mit **Ja** beantworten.
-4. Unter **Einstellungen** eintragen: Mitarbeiter, Fahrzeuge, Reviere (jedes Handy bekommt ein eigenes), Firmenname und Logo, ein Passwort für die App-Einstellungen und die SMTP-Daten.
+4. Unter **Einstellungen** eintragen: Mitarbeiter, Reviere (jedes Handy bekommt ein eigenes), Firmenname und Logo, ein Passwort für die App-Einstellungen und die SMTP-Daten.
 5. **Speichern, testen & hochladen** klicken.
 
 ### 3. Kunden anlegen und QR-Aufkleber drucken
@@ -80,7 +93,7 @@ Die QR-Codes sind verschlüsselt und passen nur zu eurer Einrichtung. Der Schlü
 
 ### 6. Erste Kontrolle
 
-1. In der App Fahrer, Tour und Fahrzeug wählen und **Kontrolle starten**.
+1. In der App Fahrer und Tour wählen und **Kontrolle starten**.
 2. Objekt antippen, **QR-Kontrollpunkt scannen**, bei Bedarf ein Vorkommnis eintragen.
 3. Am Ende **Kontrolle beenden**.
 4. In der Leitstelle erscheint alles unter **Wachbuch**, die Wochenübersicht unter **Auswertung**.

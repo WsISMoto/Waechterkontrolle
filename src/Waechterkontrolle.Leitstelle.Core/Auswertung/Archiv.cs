@@ -76,7 +76,7 @@ public static class Archiv
     public static string Body(JsonObject r)
     {
         var typ = J.Text(r, "typ");
-        var teile = new[] { "objekt", "objektName", "kategorie", "text", "mitarbeiter", "fahrzeug", "tour", "kp", "kpStandort" }.Select(f => J.Text(r, f))
+        var teile = new[] { "objekt", "objektName", "kategorie", "text", "mitarbeiter", "tour", "kp", "kpStandort" }.Select(f => J.Text(r, f))
             .Append(Auswertung.ArtText(typ)).Append(J.Text(r, "terminStatus"));
         return Fold(string.Join(" ", teile.Where(p => p.Length > 0)));
     }

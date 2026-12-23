@@ -14,7 +14,7 @@ using Waechterkontrolle.Leitstelle.Core.Nextcloud;
 
 namespace Waechterkontrolle.Leitstelle.App.Fenster;
 
-/// <summary>Reiter „Einstellungen“: Nextcloud, Mitarbeiter/Fahrzeuge, Vorkommnisse, App-Zugang, Mail, Wachbuch-Automatik, Sicherung.</summary>
+/// <summary>Reiter „Einstellungen“: Nextcloud, Mitarbeiter, Vorkommnisse, App-Zugang, Mail, Wachbuch-Automatik, Sicherung.</summary>
 public sealed class EinstellungenSeite : Seite, ITagesAufgabe
 {
     private sealed record Feld_(Func<string> Lesen, Action<string> Setzen, Func<JsonNode?, string> Text, Func<string, JsonNode?> Parse);
@@ -23,9 +23,9 @@ public sealed class EinstellungenSeite : Seite, ITagesAufgabe
     private readonly Dictionary<string, PasswordBox> _passwoerter = [];
     private readonly Dictionary<string, ComboBox> _auswahl = [];
     private TextBox _signatur = null!;
-    private ListenEditor _mitarbeiter = null!, _fahrzeuge = null!, _bausteine = null!;
+    private ListenEditor _mitarbeiter = null!, _bausteine = null!;
     private ArtenEditor _kategorien = null!;
-    private TextBox _funk = null!, _bodycams = null!, _reviere = null!, _benachrichtigen = null!, _vorwarnung = null!, _karenz = null!, _firma = null!;
+    private TextBox _reviere = null!, _benachrichtigen = null!, _vorwarnung = null!, _karenz = null!, _firma = null!;
     private CheckBox _sofort = null!, _auto = null!, _sichAuto = null!, _sichFotos = null!;
     private PasswordBox _appPw = null!, _adminPw = null!;
     private TextBox _sichUhr = null!, _sichOrdner = null!, _sichAnzahl = null!;
@@ -80,11 +80,8 @@ public sealed class EinstellungenSeite : Seite, ITagesAufgabe
         Zeile(g, "Ordner", Text("folder"));
         Inh(g).Children.Add(Ui.Hinweis("Wird der Ordner in der Nextcloud verschoben oder umbenannt, findet das Programm ihn automatisch und trägt den neuen Ort hier ein.", 800));
 
-        g = Abschnitt("Mitarbeiter, Fahrzeuge & Ausstattung", "Erscheinen in der App zur Auswahl beim Start einer Kontrolle.");
+        g = Abschnitt("Mitarbeiter & Reviere", "Erscheinen in der App zur Auswahl beim Start einer Kontrolle.");
         _mitarbeiter = new ListenEditor("Mitarbeiter hinzufügen"); Zeile(g, "Mitarbeiter", _mitarbeiter);
-        _fahrzeuge = new ListenEditor("Fahrzeug hinzufügen"); Zeile(g, "Fahrzeuge", _fahrzeuge);
-        _funk = new TextBox { Width = 460 }; Zeile(g, "Funkgeräte (Komma-getrennt)", _funk);
-        _bodycams = new TextBox { Width = 460 }; Zeile(g, "Bodycams (Komma-getrennt)", _bodycams);
         _reviere = new TextBox { Width = 460 }; Zeile(g, "Reviere – jedes Handy bekommt eines davon (Komma-getrennt)", _reviere);
 
         g = Abschnitt("Vorkommnisse & Benachrichtigung");
@@ -206,12 +203,9 @@ public sealed class EinstellungenSeite : Seite, ITagesAufgabe
         {
             ["firma"] = new(() => _firma.Text.Trim(), v => _firma.Text = v, n => n?.ToString() ?? "", s => s),
             ["mitarbeiter"] = Eintraege(_mitarbeiter),
-            ["fahrzeuge"] = Eintraege(_fahrzeuge),
             ["kategorien"] = new(() => _kategorien.Text.Trim(), v => _kategorien.Text = v, n => Tagesplan.KategorienZeilen(n is JsonArray a ? a.OfType<JsonObject>() : []),
                 s => Tagesplan.ParseKategorien(s) is { Count: > 0 } k ? J.AlsArray(k) : J.AlsArray(Konfiguration.Standardkategorien())),
             ["textbausteine"] = Eintraege(_bausteine),
-            ["funkgeraete"] = Liste(_funk, ", "),
-            ["bodycams"] = Liste(_bodycams, ", "),
             ["reviere"] = new(() => _reviere.Text.Trim(), v => _reviere.Text = v, n => string.Join(", ", ListeVon(n)), s => Komma(s) is { Count: > 0 } l ? Arr(l) : Arr(PlanerKonstanten.DefaultReviere)),
             ["benachrichtigen"] = Liste(_benachrichtigen, ", "),
             ["vorwarnungMin"] = Zahl(_vorwarnung, 30),
@@ -312,7 +306,7 @@ public sealed class EinstellungenSeite : Seite, ITagesAufgabe
             JsonNode? Lesen(string f) => roh[f] is { Length: > 0 } b ? JsonNode.Parse(Encoding.UTF8.GetString(b).TrimStart('﻿')) : null;
             var objekte = Lesen("objekte") as JsonArray; var touren = Lesen("touren") as JsonArray; var config = Lesen("config") as JsonObject;
             if (objekte is null && touren is null && config is null) { Ui.Info(H.Fenster, "Nextcloud", "In der Nextcloud liegen noch keine Objekte, Touren oder Einstellungen."); return; }
-            var text = $"In der Nextcloud liegen {objekte?.Count ?? 0} Objekte, {touren?.Count ?? 0} Touren sowie die Einstellungen (Mitarbeiter, Fahrzeuge, Reviere …).\n\n";
+            var text = $"In der Nextcloud liegen {objekte?.Count ?? 0} Objekte, {touren?.Count ?? 0} Touren sowie die Einstellungen (Mitarbeiter, Reviere …).\n\n";
             if (S.Daten.Objekte.Count > 0 || S.Daten.Touren.Count > 0)
                 text += "Die lokalen Daten dieses Programms werden dadurch ersetzt – auch Änderungen, die nur auf diesem PC gemacht wurden. (Normalerweise nicht nötig: der Abgleich läuft automatisch.) ";
             if (!Ui.Frage(H.Fenster, "Aus Nextcloud laden", text + "Jetzt laden?")) return;

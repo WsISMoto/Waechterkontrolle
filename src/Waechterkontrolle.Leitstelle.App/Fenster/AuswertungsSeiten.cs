@@ -23,7 +23,7 @@ public sealed class EinsaetzeSeite : Seite
         raster.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         raster.RowDefinitions.Add(new RowDefinition { Height = new GridLength(2, GridUnitType.Star) });
         raster.Children.Add(Ui.Titel("Einsätze der Fahrer"));
-        var (rahmen, tabelle) = Ui.Baum([("Tour", 200), ("Fahrer", 140), ("Beifahrer", 140), ("Fahrzeug", 120), ("Funk (F|B)", 80), ("Bodycam (F|B)", 100), ("Datum", 90), ("Ende", 70), ("Objekte", 70)], "Tour", mehrfachAuswahl: false);
+        var (rahmen, tabelle) = Ui.Baum([("Tour", 200), ("Fahrer", 140), ("Beifahrer", 140), ("Datum", 90), ("Ende", 70), ("Objekte", 70)], "Tour", mehrfachAuswahl: false);
         _tabelle = tabelle;
         _tabelle.SelectionChanged += (_, _) => Ablauf();
         Grid.SetRow(rahmen, 1);
@@ -41,7 +41,7 @@ public sealed class EinsaetzeSeite : Seite
     {
         if ((was & (Aenderung.Ereignisse | Aenderung.Status)) == 0) return;
         _zeilen = Auswertung.Einsaetze(S.Ereignisse);
-        _tabelle.ItemsSource = _zeilen.Select(r => new Ui.Zeile([r.Tour, r.Fahrer, r.Beifahrer, r.Fahrzeug, r.Funk, r.Bodycam,
+        _tabelle.ItemsSource = _zeilen.Select(r => new Ui.Zeile([r.Tour, r.Fahrer, r.Beifahrer, 
             r.Start.LocalDateTime.ToString("dd.MM.yyyy"), r.Ende is { } e ? e.LocalDateTime.ToString("HH:mm") : "läuft", r.Objekte.ToString()])).ToList();
     }
 
@@ -112,7 +112,7 @@ public sealed class AuswertungSeite : Seite
 
     // Zeiten
     private readonly TextBox _von = Feld(95), _bis = Feld(95);
-    private readonly ComboBox _fahrzeug = new() { Width = 150, IsEditable = true }, _fahrer = new() { Width = 150, IsEditable = true }, _objekt = new() { Width = 150, IsEditable = true };
+    private readonly ComboBox _fahrer = new() { Width = 150, IsEditable = true }, _objekt = new() { Width = 150, IsEditable = true };
     private readonly DataGrid _summe, _besuche;
     private List<Besuch> _liste = [];
 
@@ -153,7 +153,7 @@ public sealed class AuswertungSeite : Seite
     private UIElement ZeitenAufbauen(out DataGrid summe, out DataGrid besuche)
     {
         var wurzel = new DockPanel { Margin = new Thickness(4) };
-        var leiste = Umbruch(Gruppe("Von", _von), Gruppe("bis", _bis), Gruppe("Fahrzeug", _fahrzeug), Gruppe("Fahrer", _fahrer), Gruppe("Objekt", _objekt),
+        var leiste = Umbruch(Gruppe("Von", _von), Gruppe("bis", _bis), Gruppe("Fahrer", _fahrer), Gruppe("Objekt", _objekt),
             Ui.Knopf("Auswerten", (_, _) => ZeitenAuswerten(), primaer: true), Ui.Knopf("Als Excel speichern …", (_, _) => Excel()));
         DockPanel.SetDock(leiste, Dock.Top);
         wurzel.Children.Add(leiste);
@@ -163,8 +163,8 @@ public sealed class AuswertungSeite : Seite
         var raster = new Grid { Margin = new Thickness(0, 6, 0, 0) };
         raster.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         raster.RowDefinitions.Add(new RowDefinition { Height = new GridLength(2, GridUnitType.Star) });
-        var (r1, t1) = Ui.Baum(Berichte.ZeitSummeKopf.Zip([130.0, 220, 70, 120, 110, 70, 100]).Select(p => (p.First, p.Second)), "Gruppe");
-        var (r2, t2) = Ui.Baum(Berichte.ZeitKopf.Zip([85.0, 90, 140, 140, 70, 180, 60, 60, 100, 75, 110]).Select(p => (p.First, p.Second)), "Name");
+        var (r1, t1) = Ui.Baum(Berichte.ZeitSummeKopf.Zip([220.0, 70, 120, 110, 70, 100]).Select(p => (p.First, p.Second)), "Fahrer");
+        var (r2, t2) = Ui.Baum(Berichte.ZeitKopf.Zip([85.0, 140, 140, 70, 180, 60, 60, 100, 75, 110]).Select(p => (p.First, p.Second)), "Name");
         r2.Margin = new Thickness(0, 8, 0, 0);
         Grid.SetRow(r2, 1);
         raster.Children.Add(r1);
@@ -190,11 +190,10 @@ public sealed class AuswertungSeite : Seite
         ZeitenListenFuellen();   // Auswahllisten schon vor dem ersten „Auswerten“ füllen
     }
 
-    /// <summary>Fahrzeug, Fahrer und Objekt zur Auswahl aus den vorhandenen Ereignissen; getippter Text bleibt erhalten.</summary>
+    /// <summary>Fahrer und Objekt zur Auswahl aus den vorhandenen Ereignissen; getippter Text bleibt erhalten.</summary>
     private void ZeitenListenFuellen()
     {
         var alle = Zeiten.Berechnen(S.Ereignisse);
-        Fuellen(_fahrzeug, alle.Select(b => b.Fahrzeug));
         Fuellen(_fahrer, alle.Select(b => b.Fahrer).Concat(alle.Select(b => b.Beifahrer)));
         Fuellen(_objekt, alle.Select(b => b.Objekt));
     }
@@ -267,9 +266,9 @@ public sealed class AuswertungSeite : Seite
         }
         var alle = Zeiten.Berechnen(S.Ereignisse);
         ZeitenListenFuellen();
-        _liste = Zeiten.Filtern(alle, _von.Text.Trim().Length > 0 ? von : null, _bis.Text.Trim().Length > 0 ? bis : null, _fahrzeug.Text.Trim(), _fahrer.Text.Trim(), _objekt.Text.Trim());
+        _liste = Zeiten.Filtern(alle, _von.Text.Trim().Length > 0 ? von : null, _bis.Text.Trim().Length > 0 ? bis : null, _fahrer.Text.Trim(), _objekt.Text.Trim());
         _summe.ItemsSource = Zeiten.Zusammenfassen(_liste).Select(s => new Ui.Zeile(
-            [s.Art, s.Gruppe, s.Besuche.ToString(), s.MinutenSchnitt.ToString("0.#", De), s.Geschaetzt.ToString(), s.Fahrten.ToString(), s.FahrtSchnitt?.ToString("0.#", De) ?? ""])).ToList();
+            [s.Fahrer, s.Besuche.ToString(), s.MinutenSchnitt.ToString("0.#", De), s.Geschaetzt.ToString(), s.Fahrten.ToString(), s.FahrtSchnitt?.ToString("0.#", De) ?? ""])).ToList();
         var grau = Pinsel("Wk.TextGedimmt");
         _besuche.ItemsSource = Enumerable.Reverse(_liste).Select(b => new Ui.Zeile([.. Berichte.ZeitZeile(b).Select(v => Convert.ToString(v, De) ?? "")], b.Geschaetzt ? grau : null)).ToList();
         H.Status($"Zeiten: {_liste.Count} Besuche ausgewertet");

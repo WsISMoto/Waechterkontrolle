@@ -13,9 +13,6 @@ public sealed class EinsatzZeile
     public string Tour { get; init; } = "";
     public string Fahrer { get; init; } = "";
     public string Beifahrer { get; init; } = "";
-    public string Fahrzeug { get; init; } = "";
-    public string Funk { get; init; } = "";
-    public string Bodycam { get; init; } = "";
     public DateTimeOffset Start { get; init; }
     public DateTimeOffset? Ende { get; init; }
     public int Objekte { get; init; }
@@ -69,12 +66,6 @@ public static class Auswertung
         return ende is not null && evs.Any(e => e.Typ == "start" && e.Zeit > ende.Zeit) ? null : ende;
     }
 
-    private static string Doppelt(Ereignis? start, string a, string b)
-    {
-        if (start is null) return "";
-        return start[b].Length > 0 ? string.Join(" | ", new[] { start[a], start[b] }.Where(x => x.Length > 0)) : start[a];
-    }
-
     public static List<EinsatzZeile> Einsaetze(IEnumerable<Ereignis> events)
     {
         var rows = new List<EinsatzZeile>();
@@ -87,7 +78,6 @@ public static class Auswertung
             rows.Add(new EinsatzZeile
             {
                 Id = g.Key, Revier = first["revier"], Tour = start?["tour"] ?? "", Fahrer = start?["fahrer"] ?? "", Beifahrer = start?["beifahrer"] ?? "",
-                Fahrzeug = start?["fahrzeug"] ?? "", Funk = Doppelt(start, "funk", "bfunk"), Bodycam = Doppelt(start, "bodycam", "bbodycam"),
                 Start = (start ?? first).Zeit, Ende = ende?.Zeit, Objekte = evs.Select(e => e.Objekt).Where(o => o.Length > 0).Distinct().Count(), Ereignisse = evs,
             });
         }

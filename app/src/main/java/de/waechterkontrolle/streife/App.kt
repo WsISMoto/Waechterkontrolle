@@ -205,7 +205,7 @@ data class Befehl(val id: String, val zeit: Long, val typ: String, val tourId: S
 
 /** Live-Stand eines Fahrers für den Administrator (Datei Status/<start>_<einsatz>.json). */
 data class FahrerStatus(val einsatz: String, val fahrer: String, val beifahrer: String, val tour: String, val revier: String,
-                        val fahrzeug: String, val start: Long, val zeit: Long, val ende: Boolean, val objekte: List<String>,
+                        val start: Long, val zeit: Long, val ende: Boolean, val objekte: List<String>,
                         val besuche: Map<String, Int>, val nicht: Set<String>, val aktiv: String)
 
 const val BEFEHL_GUELTIG_MS = 20 * 3600_000L
@@ -262,9 +262,6 @@ data class Session(
     val tourName: String,
     val fahrer: String,
     val beifahrer: String,
-    val funk: String,
-    val bodycam: String,
-    val fahrzeug: String,
     val objekte: List<String>,
     val visited: Set<String> = emptySet(),
     val namen: Map<String, String> = emptyMap(),
@@ -274,8 +271,6 @@ data class Session(
     val verpasst: Set<String> = emptySet(),
     val start: Long = 0,
     val aktiverBesuch: String = "",
-    val bfunk: String = "",
-    val bbodycam: String = "",
     val verschluss: Set<String> = emptySet(),
     val nicht: Set<String> = emptySet(),
     val cmds: Set<String> = emptySet(),
@@ -293,10 +288,10 @@ data class Session(
 ) {
     fun toJson(): String = JSONObject()
         .put("einsatz", einsatz).put("revier", revier).put("tourId", tourId).put("tourName", tourName)
-        .put("fahrer", fahrer).put("beifahrer", beifahrer).put("funk", funk).put("bodycam", bodycam)
-        .put("fahrzeug", fahrzeug).put("objekte", JSONArray(objekte)).put("visited", JSONArray(visited.toList()))
+        .put("fahrer", fahrer).put("beifahrer", beifahrer)
+        .put("objekte", JSONArray(objekte)).put("visited", JSONArray(visited.toList()))
         .put("namen", JSONObject(namen)).put("besuche", JSONObject(besuche)).put("letzterBesuch", JSONObject(letzterBesuch))
-        .put("erledigt", JSONArray(erledigt.toList())).put("verpasst", JSONArray(verpasst.toList())).put("start", start).put("aktiverBesuch", aktiverBesuch).put("bfunk", bfunk).put("bbodycam", bbodycam).put("verschluss", JSONArray(verschluss.toList())).put("nicht", JSONArray(nicht.toList())).put("cmds", JSONArray(cmds.toList()))
+        .put("erledigt", JSONArray(erledigt.toList())).put("verpasst", JSONArray(verpasst.toList())).put("start", start).put("aktiverBesuch", aktiverBesuch).put("verschluss", JSONArray(verschluss.toList())).put("nicht", JSONArray(nicht.toList())).put("cmds", JSONArray(cmds.toList()))
         .put("auftraege", JSONArray(auftraege.toList()))
         .put("aufschluss", JSONArray(aufschluss.toList())).put("markiertZu", JSONArray(markiertZu.toList()))
         .put("protokoll", JSONArray(protokoll))
@@ -308,13 +303,13 @@ data class Session(
             val j = JSONObject(s)
             return Session(
                 j.getString("einsatz"), j.optString("revier"), j.optString("tourId"), j.optString("tourName"),
-                j.optString("fahrer"), j.optString("beifahrer"), j.optString("funk"), j.optString("bodycam"),
-                j.optString("fahrzeug"), strList(j.optJSONArray("objekte")), strList(j.optJSONArray("visited")).toSet(),
+                j.optString("fahrer"), j.optString("beifahrer"),
+                strList(j.optJSONArray("objekte")), strList(j.optJSONArray("visited")).toSet(),
                 j.optJSONObject("namen")?.let { n -> n.keys().asSequence().associateWith { k -> n.getString(k) } } ?: emptyMap(),
                 j.optJSONObject("besuche")?.let { n -> n.keys().asSequence().associateWith { k -> n.getInt(k) } } ?: emptyMap(),
                 j.optJSONObject("letzterBesuch")?.let { n -> n.keys().asSequence().associateWith { k -> n.getLong(k) } } ?: emptyMap(),
                 strList(j.optJSONArray("erledigt")).toSet(), strList(j.optJSONArray("verpasst")).toSet(), j.optLong("start", 0),
-                j.optString("aktiverBesuch"), j.optString("bfunk"), j.optString("bbodycam"),
+                j.optString("aktiverBesuch"),
                 strList(j.optJSONArray("verschluss")).toSet(),
                 strList(j.optJSONArray("nicht")).toSet(),
                 strList(j.optJSONArray("cmds")).toSet(),
@@ -556,10 +551,7 @@ object App {
 
     var pending by mutableIntStateOf(0)
     var status by mutableStateOf("")
-    var fahrzeuge by mutableStateOf<List<String>>(emptyList())
     var mitarbeiter by mutableStateOf<List<String>>(emptyList())
-    var funkgeraete by mutableStateOf((1..10).map { it.toString() })
-    var bodycams by mutableStateOf((1..8).map { it.toString() })
     var kategorien by mutableStateOf<List<Pair<String, Boolean>>>(DEFAULT_KATEGORIEN)
     /** Arten, bei denen ein Foto erlaubt ist (sonst kein Foto-Knopf). */
     var fotoArten by mutableStateOf<Set<String>>(DEFAULT_KATEGORIEN.filter { it.second }.map { it.first }.toSet())
@@ -677,10 +669,7 @@ object App {
         cacheFile("config").takeIf { it.exists() }?.let { f ->
             runCatching {
                 val j = JSONObject(f.readText())
-                fahrzeuge = strList(j.optJSONArray("fahrzeuge"))
                 mitarbeiter = strList(j.optJSONArray("mitarbeiter"))
-                strList(j.optJSONArray("funkgeraete")).takeIf { it.isNotEmpty() }?.let { funkgeraete = it }
-                strList(j.optJSONArray("bodycams")).takeIf { it.isNotEmpty() }?.let { bodycams = it }
                 j.optJSONArray("kategorien")?.let { a ->
                     val l = (0 until a.length()).map { i -> a.getJSONObject(i).let { o -> o.getString("name") to o.optBoolean("wichtig") } }
                     if (l.isNotEmpty()) kategorien = mitPerson(l)
@@ -1479,16 +1468,15 @@ object App {
     }
 
     // ------------------------------------------------------------------ Einsatz
-    fun startEinsatz(tour: Tour?, fahrer: String, beifahrer: String, funk: String, bodycam: String, fahrzeug: String,
-                     bfunk: String = "", bbodycam: String = "") {
+    fun startEinsatz(tour: Tour?, fahrer: String, beifahrer: String) {
         val tourIds = tour?.objekte ?: objekte.keys.sorted()
         // Dieselbe Tour wurde vor kurzem beendet (z. B. aus Versehen): fortsetzen – erledigte Stopps bleiben erledigt
         val alt = tour?.let { beendeteTour(it.id) }
         if (tour != null && alt != null) {
             val ids = fortsetzenObjekte(alt.objekte, tourIds)
             session = alt.copy(
-                revier = revier, tourName = tour.name, fahrer = fahrer, beifahrer = beifahrer, funk = funk, bodycam = bodycam,
-                fahrzeug = fahrzeug, bfunk = bfunk, bbodycam = bbodycam, objekte = ids, aktiverBesuch = "",
+                revier = revier, tourName = tour.name, fahrer = fahrer, beifahrer = beifahrer,
+                objekte = ids, aktiverBesuch = "",
                 cmds = alt.cmds + aktuelleBefehle().map { it.id }, tourStand = baseTouren.firstOrNull { it.id == tour.id }?.objekte,
             )
             prefs.edit().remove("tour_ende_${tour.id}").apply()
@@ -1502,8 +1490,7 @@ object App {
         val ids = if (tour != null) gemerkteReihenfolge(tour.id, tourIds) else tourIds
         session = Session(
             UUID.randomUUID().toString(), revier, tour?.id ?: "", tour?.name ?: "Freie Kontrolle",
-            fahrer, beifahrer, funk, bodycam, fahrzeug, ids, start = System.currentTimeMillis(),
-            bfunk = bfunk, bbodycam = bbodycam,
+            fahrer, beifahrer, ids, start = System.currentTimeMillis(),
             cmds = aktuelleBefehle().map { it.id }.toSet(),
             tourStand = baseTouren.firstOrNull { it.id == tour?.id }?.objekte,
         )
@@ -1566,7 +1553,7 @@ object App {
     /** Live-Stand zum Hochladen vormerken (wird beim nächsten Senden in Nextcloud abgelegt). */
     private fun queueStatus(s: Session, ende: Boolean) {
         val j = JSONObject().put("einsatz", s.einsatz).put("fahrer", s.fahrer).put("beifahrer", s.beifahrer)
-            .put("tour", s.tourName).put("revier", s.revier).put("fahrzeug", s.fahrzeug).put("start", s.start)
+            .put("tour", s.tourName).put("revier", s.revier).put("start", s.start)
             .put("zeit", System.currentTimeMillis()).put("ende", ende).put("objekte", JSONArray(s.objekte))
             .put("besuche", JSONObject(s.besuche)).put("nicht", JSONArray(s.nicht.toList())).put("aktiv", s.aktiverBesuch)
         prefs.edit().putString("status_name", "Status/${s.start}_${s.einsatz}.json").putString("status_json", j.toString()).apply()
@@ -1607,7 +1594,7 @@ object App {
                         val j = JSONObject(String(raw))
                         FahrerStatus(
                             j.getString("einsatz"), j.optString("fahrer"), j.optString("beifahrer"), j.optString("tour"),
-                            j.optString("revier"), j.optString("fahrzeug"), j.optLong("start"), j.optLong("zeit"), j.optBoolean("ende"),
+                            j.optString("revier"), j.optLong("start"), j.optLong("zeit"), j.optBoolean("ende"),
                             strList(j.optJSONArray("objekte")),
                             j.optJSONObject("besuche")?.let { b -> b.keys().asSequence().associateWith { k -> b.getInt(k) } } ?: emptyMap(),
                             strList(j.optJSONArray("nicht")).toSet(), j.optString("aktiv"),
@@ -2202,8 +2189,7 @@ object App {
         }
         if (tm != null) j.put("termin", tm.first).put("abweichungMin", tm.second).put("terminStatus", tm.third)
         if (typ == "start" && s != null) {
-            j.put("fahrer", s.fahrer).put("beifahrer", s.beifahrer).put("funk", s.funk)
-                .put("bodycam", s.bodycam).put("bfunk", s.bfunk).put("bbodycam", s.bbodycam).put("fahrzeug", s.fahrzeug).put("tour", s.tourName).put("geplant", JSONArray(s.objekte))
+            j.put("fahrer", s.fahrer).put("beifahrer", s.beifahrer).put("tour", s.tourName).put("geplant", JSONArray(s.objekte))
         }
         Loc.last?.let { j.put("lat", it.latitude).put("lon", it.longitude) }
         File(out, "$base.json").writeText(j.toString())

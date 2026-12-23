@@ -119,7 +119,7 @@ public sealed partial class ArchivSeite : Seite
         var gem = e["gemailt"].Length > 0 ? $"\nKunde gemailt: {e["gemailt"]}" : "";
         var pos = e["lat"].Length > 0 ? $"\nPosition: {e["lat"]}, {e["lon"]}" : "";
         var ter = e["termin"].Length > 0 ? $"\nFester Termin: {e["termin"]} {e["terminStatus"]}" : "";
-        _detail.Text = $"{Auswertung.ArtText(e.Typ)} – {e.Ortszeit:dd.MM.yyyy HH:mm}\nObjekt {e.Objekt} {e["objektName"]}\nMitarbeiter: {e["mitarbeiter"]}  Fahrzeug: {e["fahrzeug"]}{ter}{pos}{gem}\n\n{Auswertung.Text(e)}";
+        _detail.Text = $"{Auswertung.ArtText(e.Typ)} – {e.Ortszeit:dd.MM.yyyy HH:mm}\nObjekt {e.Objekt} {e["objektName"]}\nMitarbeiter: {e["mitarbeiter"]}{ter}{pos}{gem}\n\n{Auswertung.Text(e)}";
         foreach (var fn in J.Liste(e.Daten, "fotos"))
         {
             var pfad = Auswertung.FotoPfad(S.Daten.Cache, e, fn);

@@ -1,9 +1,9 @@
 namespace Waechterkontrolle.Leitstelle.Core.Ereignisse;
 
-public sealed record Besuch(string Einsatz, string Objekt, string Nr, string ObjektName, string Fahrzeug, string Fahrer,
+public sealed record Besuch(string Einsatz, string Objekt, string Nr, string ObjektName, string Fahrer,
     string Beifahrer, DateTime Beginn, DateTime Ende, double Minuten, bool Geschaetzt, double? FahrtMin, bool FahrtGeschaetzt);
 
-public sealed record ZeitSumme(string Art, string Gruppe, int Besuche, double MinutenSchnitt, int Geschaetzt, int Fahrten, double? FahrtSchnitt);
+public sealed record ZeitSumme(string Fahrer, int Besuche, double MinutenSchnitt, int Geschaetzt, int Fahrten, double? FahrtSchnitt);
 
 /// <summary>Zeit am Objekt und Fahrtzeit je Besuch (core.besuchs_zeiten und Folgefunktionen).</summary>
 public static class Zeiten
@@ -33,7 +33,7 @@ public static class Zeiten
                 // Besatzung = letztes „start“ davor (fortgesetzte Tour = neue Besatzung)
                 var crew = starts.Where(s => s.Zeit <= erstes).OrderByDescending(s => s.Zeit).FirstOrDefault()
                            ?? starts.OrderBy(s => s.Zeit).FirstOrDefault();
-                liste.Add(new Besuch(einsatz.Key, g.Key.Objekt, g.Key.Nr, inhalt[0]["objektName"], crew?["fahrzeug"] ?? "",
+                liste.Add(new Besuch(einsatz.Key, g.Key.Objekt, g.Key.Nr, inhalt[0]["objektName"],
                     crew?["fahrer"] ?? "", crew?["beifahrer"] ?? "", beginn, ende, Runden((ende - beginn).TotalMinutes),
                     enden.Count == 0, null, false));
             }
@@ -51,30 +51,22 @@ public static class Zeiten
 
     /// <summary>von/bis einschließlich; fahrer passt auf Fahrer oder Beifahrer; leer = alle.</summary>
     public static List<Besuch> Filtern(IEnumerable<Besuch> besuche, DateOnly? von = null, DateOnly? bis = null,
-        string fahrzeug = "", string fahrer = "", string objekt = "") =>
+        string fahrer = "", string objekt = "") =>
         besuche.Where(b => (von is null || DateOnly.FromDateTime(b.Beginn) >= von)
                            && (bis is null || DateOnly.FromDateTime(b.Beginn) <= bis)
-                           && (fahrzeug.Length == 0 || b.Fahrzeug == fahrzeug)
                            && (objekt.Length == 0 || b.Objekt == objekt)
                            && (fahrer.Length == 0 || b.Fahrer == fahrer || b.Beifahrer == fahrer)).ToList();
 
     public static List<ZeitSumme> Zusammenfassen(IReadOnlyList<Besuch> besuche)
     {
         static string O(string s) => s.Length > 0 ? s : "(ohne)";
-        (string Art, Func<Besuch, string> Schluessel)[] arten =
-        [
-            ("Fahrzeug", b => O(b.Fahrzeug)),
-            ("Fahrer", b => O(b.Fahrer)),
-            ("Fahrzeug + Fahrer", b => $"{O(b.Fahrzeug)} / {O(b.Fahrer)}"),
-        ];
         var zeilen = new List<ZeitSumme>();
-        foreach (var (art, schluessel) in arten)
-            foreach (var g in besuche.GroupBy(schluessel).OrderBy(g => g.Key, StringComparer.Ordinal))
-            {
-                var fahrten = g.Where(b => b.FahrtMin is not null).Select(b => b.FahrtMin!.Value).ToList();
-                zeilen.Add(new ZeitSumme(art, g.Key, g.Count(), Runden(g.Average(b => b.Minuten)), g.Count(b => b.Geschaetzt),
-                    fahrten.Count, fahrten.Count > 0 ? Runden(fahrten.Average()) : null));
-            }
+        foreach (var g in besuche.GroupBy(b => O(b.Fahrer)).OrderBy(g => g.Key, StringComparer.Ordinal))
+        {
+            var fahrten = g.Where(b => b.FahrtMin is not null).Select(b => b.FahrtMin!.Value).ToList();
+            zeilen.Add(new ZeitSumme(g.Key, g.Count(), Runden(g.Average(b => b.Minuten)), g.Count(b => b.Geschaetzt),
+                fahrten.Count, fahrten.Count > 0 ? Runden(fahrten.Average()) : null));
+        }
         return zeilen;
     }
 

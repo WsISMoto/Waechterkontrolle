@@ -227,7 +227,7 @@ public sealed class ZeitfensterEditor : ReihenEditor
     }
 }
 
-/// <summary>Einfache Liste (Mitarbeiter, Fahrzeuge, Textvorschläge): ein Eintrag je Zeile.</summary>
+/// <summary>Einfache Liste (Mitarbeiter, Textvorschläge): ein Eintrag je Zeile.</summary>
 public sealed class ListenEditor : ReihenEditor
 {
     public ListenEditor(string neuText, double breite = 360) : base([], [breite], neuText) { }
