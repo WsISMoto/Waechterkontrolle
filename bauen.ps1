@@ -7,7 +7,7 @@ Ohne Schlüssel entsteht eine Testfassung (Debug), die sich ebenfalls installier
 #>
 param([switch]$NurWindows, [switch]$NurApp)
 $ErrorActionPreference = 'Stop'
-$version = '1.0.3'   # auch in Directory.Build.props und app/build.gradle.kts ändern
+$version = '1.0.4'   # auch in Directory.Build.props und app/build.gradle.kts ändern
 Set-Location $PSScriptRoot
 function Test-Ergebnis($schritt) { if ($LASTEXITCODE -ne 0) { throw "$schritt fehlgeschlagen (Code $LASTEXITCODE)" } }
 New-Item -ItemType Directory -Force ausgabe | Out-Null

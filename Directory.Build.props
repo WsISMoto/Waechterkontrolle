@@ -6,7 +6,7 @@
     <Company>Wächterkontrolle</Company>
     <Product>Wächterkontrolle Leitstelle</Product>
     <Copyright>MIT mit Commons Clause</Copyright>
-    <Version>1.0.3</Version>
+    <Version>1.0.4</Version>
     <!-- Keine Quellpfade des Bau-PCs in den Programmdateien -->
     <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
