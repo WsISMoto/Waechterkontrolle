@@ -171,6 +171,7 @@ fun Root() {
         App.refresh()
         var runde = 0
         while (true) {
+            App.tagPruefen()
             App.flush()
             runde++
             // alle 2 Minuten Touren/Objekte/Admin-Änderungen holen – eine offene Tour übernimmt neue Objekte von selbst
@@ -385,6 +386,8 @@ fun StartScreen(onStarted: () -> Unit, onAdmin: () -> Unit, onSettings: () -> Un
     if (lizenzDlg) LizenzDialog { lizenzDlg = false }
     // Wer fährt gerade welche Tour? Eine Tour, die ein anderer fährt, ist gesperrt (der Admin darf trotzdem).
     LaunchedEffect(Unit) { App.ladeFahrerStatus() }
+    // App blieb über den Tageswechsel offen: eine gewählte Tour von gestern nicht mehr starten lassen
+    LaunchedEffect(App.tagUndNacht) { tour = tour?.takeIf { t -> App.tourenJetzt().any { it.id == t.id } } }
     val belegt = App.belegteTouren()
     fun tourText(t: Tour) = t.name + (App.fahrerVon(t).takeIf { it.isNotEmpty() }?.let { "  → " + it.joinToString(" / ") } ?: "") +
         (belegt[t.name]?.let { b -> "  🔒 " + b.ifBlank { "belegt" } } ?: "")

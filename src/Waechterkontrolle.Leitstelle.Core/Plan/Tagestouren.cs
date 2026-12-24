@@ -6,7 +6,7 @@ namespace Waechterkontrolle.Leitstelle.Core;
 /// <summary>
 /// Eine Tagestour fasst alle Touren eines Reviers (einer Art) für bestimmte Tage zusammen und ist freigegeben:
 /// Feld „tage“ (ISO-Daten), „quelle“ (IDs der Touren), „freigegeben“ (Zeitpunkt). Die App zeigt nur noch die
-/// heute gültigen Tagestouren (Nachttouren bis 12 Uhr des Folgetags). Touren ohne „tage“ sind Vorlagen.
+/// heute gültigen Tagestouren (Nachttouren bis 9 Uhr des Folgetags). Touren ohne „tage“ sind Vorlagen.
 /// </summary>
 public static class Tagestouren
 {

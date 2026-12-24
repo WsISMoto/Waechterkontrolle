@@ -25,7 +25,7 @@ public sealed class TagestourenDialog : DialogFenster
 
         var hinweis = Ui.Beschriftung(
             "Haken setzen bei den Touren, die freigegeben werden sollen, und den Zeitraum wählen. " +
-            "Die Streife sieht in der App an diesen Tagen nur freigegebene Touren (Nachttouren bis 12 Uhr am Folgetag). " +
+            "Die Streife sieht in der App an diesen Tagen nur freigegebene Touren (Nachttouren bis 9 Uhr am Folgetag). " +
             "Erneut freigeben ersetzt die Tage der Tour.");
         hinweis.TextWrapping = TextWrapping.Wrap;
         hinweis.MaxWidth = 560;

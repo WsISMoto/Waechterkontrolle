@@ -218,6 +218,19 @@ fun removeLast(ids: MutableList<String>, oid: String, done: Int): Int {
     return i
 }
 
+/** Bis zu dieser Stunde läuft die Nacht von gestern, danach gelten die Nachttouren des neuen Tages. */
+const val NACHT_ENDE = 9
+
+fun laufendeNacht(jetzt: LocalDateTime = LocalDateTime.now()): LocalDate =
+    if (jetzt.hour < NACHT_ENDE) jetzt.toLocalDate().minusDays(1) else jetzt.toLocalDate()
+
+/** Kalendertag, an dem morgens fällige Aufträge einer Schicht anfallen. Nachttouren beginnen ab 9 Uhr schon für den nächsten Morgen. */
+fun morgenDerSchicht(start: LocalDateTime, nachttour: Boolean): LocalDate = when {
+    nachttour -> laufendeNacht(start).plusDays(1)
+    start.hour >= 12 -> start.toLocalDate().plusDays(1)
+    else -> start.toLocalDate()
+}
+
 /** verschluss/aufschluss: Indizes der Stopps, an denen DIESE Tour verschließt (🔒) bzw. aufschließt (🔓). */
 data class Tour(val id: String, val name: String, val revier: String, val objekte: List<String>, val verschluss: Set<Int> = emptySet(),
                 val aufschluss: Set<Int> = emptySet(), val art: String = "Nacht", val tage: Set<String> = emptySet(),
@@ -232,9 +245,9 @@ data class Tour(val id: String, val name: String, val revier: String, val objekt
     /** Wochentour (fester Wochenplan): fährt jede Woche an festen Wochentagen ("Mo" … "So"). */
     val wochentour get() = !tagestour && wochentage.isNotEmpty()
 
-    /** Gilt die Tages-/Wochentour jetzt? Nacht-, Verschluss- und Spätdienste laufen bis 12 Uhr des Folgetags. */
+    /** Gilt die Tages-/Wochentour jetzt? Nacht-, Verschluss- und Spätdienste laufen bis 9 Uhr des Folgetags. */
     fun giltJetzt(jetzt: LocalDateTime = LocalDateTime.now()): Boolean {
-        val tag = if (art.startsWith("Nacht") && jetzt.hour < 12) jetzt.toLocalDate().minusDays(1) else jetzt.toLocalDate()
+        val tag = if (art.startsWith("Nacht")) laufendeNacht(jetzt) else jetzt.toLocalDate()
         if (tagestour) return tag.toString() in tage
         return wochentour && WOCHENTAGE[tag.dayOfWeek.value - 1] in wochentage
     }
@@ -591,7 +604,13 @@ object App {
     /** Touren, die jetzt gefahren werden: die heute freigegebenen Tagestouren (ohne Tagesfreigabe wie bisher alle). */
     var nurFreigegeben = false   // config.json „tagestouren“: die Leitstelle gibt Touren je Tag frei
 
+    /** Kalendertag und laufende Nacht; ändert sich der Wert, zeichnen Bildschirme mit [tourenJetzt] neu (auch ohne neue Daten). */
+    var tagUndNacht by mutableStateOf(LocalDate.now() to laufendeNacht())
+        private set
+    fun tagPruefen() { tagUndNacht = LocalDate.now() to laufendeNacht() }
+
     fun tourenJetzt(): List<Tour> {
+        tagUndNacht   // nur lesen: meldet den Bildschirm für den Tageswechsel an
         if (!nurFreigegeben && !tagesplanung) return touren
         return touren.filter { it.admin || ((it.tagestour || it.wochentour) && it.giltJetzt()) }
     }
@@ -1787,8 +1806,8 @@ object App {
      *  gehören bei einer Nachtschicht zum nächsten Morgen, alle anderen zum Tag des Schichtbeginns. */
     private fun tagFuer(e: PlanEintrag): LocalDate {
         if (!e.morgens) return einsatzTag()
-        val t = einsatzBeginn()
-        return if (t.hour >= 12) t.toLocalDate().plusDays(1) else t.toLocalDate()
+        val tour = session?.let { s -> touren.firstOrNull { it.id == s.tourId } }
+        return morgenDerSchicht(einsatzBeginn(), tour != null && !tour.admin && tour.art.startsWith("Nacht"))
     }
 
     /** Was laut Tagesplan in dieser Schicht beim Objekt zu tun ist. */
